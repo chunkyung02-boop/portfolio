@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kucanto 데모</title>
+<meta name="description" content="말로 진행하는 AI 요리 코치 Kucanto의 실제 화면으로 만든 읽기 전용 데모">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#141210;--bg2:#1d1a17;--fg:#f4efe9;--mute:#c4bbb2;--line:rgba(255,255,255,.14);--accent:#ff6a2b;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;line-height:1.65;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;border-bottom:1px solid var(--line);font-size:14px}
+header a{text-decoration:none;color:var(--mute)}header a:hover{color:var(--accent)}
+.intro{padding-block:clamp(48px,8vw,110px) 36px}
+.badge{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);margin:0 0 10px}
+h1{font-size:clamp(64px,12vw,148px);line-height:.95;letter-spacing:-.06em;margin:0 0 18px;font-weight:800}
+.lead{font-size:clamp(19px,2.6vw,28px);font-weight:700;margin:0 0 12px;letter-spacing:-.03em}
+.intro p.desc{max-width:640px;color:var(--mute);margin:0}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:clamp(28px,6vw,80px);align-items:center;padding-block:40px 80px;border-top:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps button{width:100%;text-align:left;font:inherit;color:var(--mute);background:none;border:0;border-left:2px solid var(--line);padding:16px 0 16px 20px;cursor:pointer;transition:color .3s,border-color .3s}
+.steps button b{display:block;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.03em;color:inherit}
+.steps button span{display:block;font-size:15px;margin-top:4px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .5s}
+.steps button[aria-selected="true"]{color:var(--fg);border-color:var(--accent)}
+.steps button[aria-selected="true"] span{max-height:140px;opacity:1;color:var(--mute)}
+.steps button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.phone{position:relative;justify-self:center;width:100%;max-width:330px;aspect-ratio:9/19.2;border-radius:42px;background:#0b0a09;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.03);transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1)}
+.phone img.on{opacity:1;transform:none}
+.bar{position:absolute;left:24px;right:24px;bottom:-22px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.wide{padding-block:56px;border-top:1px solid var(--line)}
+.wide h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;margin:0 0 8px}
+.wide p{color:var(--mute);margin:0 0 22px;max-width:640px}
+.wide img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
+.note{font-size:14px;color:var(--mute);padding-block:28px 56px;border-top:1px solid var(--line)}
+@media(max-width:760px){.stage{grid-template-columns:1fr}.phone{max-width:280px;order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="https://chunkyung02-boop.github.io/portfolio/">← Kyungmin Jeon</a><span>읽기 전용 데모</span></header>
+<section class="intro">
+  <p class="badge">실제 화면으로 만든 데모</p>
+  <h1>Kucanto</h1>
+  <p class="lead">요리하는 동안, 말로 안내하는 AI 요리 코치</p>
+  <p class="desc">손을 쓸 수 없는 조리 중에도 재료 확인부터 조리 단계까지 음성으로 진행합니다. 로컬 모델이 먼저 판정하고 어려운 것만 API가 다시 확인합니다.</p>
+</section>
+<section class="stage" aria-label="화면 둘러보기">
+  <ul class="steps" role="tablist" id="steps">
+    <li><button role="tab" aria-selected="true" data-i="0"><b>홈</b><span>날씨와 인기 순위로 오늘의 레시피를 추천하고, 말이나 링크로 바로 찾습니다.</span></button></li>
+    <li><button role="tab" aria-selected="false" data-i="1"><b>레시피 찾기</b><span>"제육볶음 레시피 알려줘"처럼 말하면 인기 레시피와 AI 추천 레시피를 보여 줍니다.</span></button></li>
+    <li><button role="tab" aria-selected="false" data-i="2"><b>재료 확인</b><span>카메라로 재료를 비추면 AI가 찾고, 없는 재료는 대체 재료를 안내합니다.</span></button></li>
+  </ul>
+  <div class="phone"><div class="scr" id="scr">
+    <img class="on" src="assets/kucanto-home-app.jpg" alt="Kucanto 홈 화면">
+    <img src="assets/cook-list.jpg" alt="레시피 검색 결과 화면">
+    <img src="assets/cook-run.jpg" alt="카메라로 재료를 확인하는 화면">
+  </div><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
+</section>
+<section class="wide">
+  <h2>사용 흐름</h2>
+  <p>홈 → 레시피 → 재료 확인 → 카메라 → 조리 · 질문 → 완성까지 손을 쓰지 않고 이어집니다.</p>
+  <img src="assets/k07.jpg" alt="홈부터 완성까지 6단계 사용자 흐름" loading="lazy">
+</section>
+<section class="wide">
+  <h2>문제와 근거</h2>
+  <p>요리 영상 댓글에서 재료 대체 질문이 반복되는 것을 확인하고 기능을 정했습니다.</p>
+  <img src="assets/k04.jpg" alt="요리 영상 댓글 분석으로 본 문제와 근거" loading="lazy">
+</section>
+<p class="note">실제 서비스는 로컬 AI 모델 · 음성 합성 서버가 GPU에서 동작합니다. 이 페이지는 실제 화면 캡처로 만든 읽기 전용 데모입니다.<br>2026.10.16 – 11.02 · 팀 2명 · 재료 판정, 음성 · 화면 개선, 평가 데이터, 모델 선정 담당</p>
+</div>
+<script>
+const btns=[...document.querySelectorAll('#steps button')];
+const imgs=[...document.querySelectorAll('#scr img')];
+const bar=document.getElementById('bar');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,start=performance.now(),dur=4200,manual=false;
+function show(i){cur=i;btns.forEach((b,k)=>b.setAttribute('aria-selected',String(k===i)));imgs.forEach((m,k)=>m.classList.toggle('on',k===i));start=performance.now();}
+btns.forEach(b=>b.addEventListener('click',()=>{manual=true;show(+b.dataset.i);bar.style.transform='scaleX(1)';}));
+function tick(now){if(!manual&&!reduce){const p=(now-start)/dur;if(p>=1)show((cur+1)%imgs.length);bar.style.transform='scaleX('+Math.min(1,p)+')';}requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
