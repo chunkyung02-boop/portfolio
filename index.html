@@ -785,7 +785,7 @@ const finale = document.getElementById('finale');
 /* 파일을 직접 열었을 때(file://)는 브라우저가 이미지 파일을 3D에 못 쓰게 막으므로, 이미지를 담은 local-data.js 를 먼저 읽는다 */
 { const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
   (location.protocol === 'file:' ? load('assets/local-data.js').catch(() => {}) : Promise.resolve())
-    .then(() => { load('scene.js').catch(() => document.documentElement.classList.add('nogl')); load('badge.js').catch(() => {}); }); }
+    .then(() => { load('scene.js?v=2').catch(() => document.documentElement.classList.add('nogl')); load('badge.js').catch(() => {}); }); }
 </script>
 </body>
 </html>

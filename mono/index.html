@@ -2,49 +2,51 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MONO · 공개 체험</title>
-<link rel="stylesheet" href="../v2/mono-demo.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONO 대시보드</title>
+<link rel="icon" href="static/mono.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="app.css?v=109">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<link rel='stylesheet' href='magazine.css?v=18'>
 </head>
 <body>
-<header><a href="../#index">← 포트폴리오</a><a href="https://github.com/chunkyung02-boop/MoNO">MoNO GitHub ↗</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdMM5AMmLo887z35du4X2_xp1FId2mJ-vAGFZ8-FmhJ4u62pA/viewform?usp=pp_url&amp;entry.113500373=MONO+-+%ED%8C%A8%EC%85%98+MD+%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C" target="_blank" rel="noopener">의견 남기기 ↗</a></header>
-<main>
-<section class="intro">
-<p class="badge">공개 사례 체험</p>
-<h1>MoNO</h1>
-<p class="lead">소셜 착장 자료 수집부터 트렌드 매거진까지</p>
-<p>SNS와 무신사 스냅에서 착장 정보를 모아 이전 기간과 비교합니다. 개발자 화면에서는 실행이 멈춘 단계와 원인을 확인하고, MD는 조사 결과를 매거진에서 읽습니다.</p>
-<nav aria-label="데모 화면"><a href="#developer">개발자 대시보드</a><a href="#collection">데이터 수집</a><a href="#magazine">트렌드 매거진</a><a href="#agent">MD 에이전트</a></nav>
-</section>
-<section class="evidence" id="try">
-<div><h2>매거진 사례 탐색</h2><p>겨울 아우터에서 보고 싶은 특징을 골라 조사 결과를 확인하세요.</p></div>
-<div>
-<label for="feature">착장 특징</label>
-<select id="feature">
-<option value="quilt">가로 퀼팅</option>
-<option value="lapel">넓은 라펠</option>
-<option value="rib">시보리</option>
-</select>
-<p id="finding" aria-live="polite"></p>
-<a href="#magazine">매거진 전체 사례 보기</a>
-</div></section>
-<section id="developer" class="evidence">
-<div><h2>개발자 대시보드</h2><p>실패한 매거진 작업을 선택해 후보 선정에서 실행이 멈춘 것을 확인한 사례입니다. 같은 화면에서 실행 시간, 비용, 모델 호출 수와 단계별 기록을 확인합니다.</p></div>
-<a href="../v2/assets/mono-developer-v3.jpg"><img src="../v2/assets/mono-developer-v3.jpg" alt="실행 추적 화면. 실패한 후보 고르기 단계와 후속 단계 상태"></a>
-</section>
-<section id="collection" class="evidence">
-<div><h2>데이터 수집 대시보드</h2><p>예약 실행, 출처별 수집 상태, 신규 수집 달력을 확인합니다. 2026년 11월 27일 오전 기준, 6개 출처에서 정제 통과 자료 2,768건을 집계했습니다.</p></div>
-<a href="../v2/assets/mono-collect-v3.jpg"><img loading="lazy" src="../v2/assets/mono-collect-v3.jpg" alt="플랫폼별 상태, 자동 실행 일정, 신규 수집 달력"></a>
-</section>
-<section id="magazine" class="evidence">
-<div><h2>트렌드 매거진</h2><p>원본 착장 사진과 특징 데이터를 검토해 가로 퀼팅, 넓은 라펠, 시보리 등 겨울 아우터의 특징을 조사한 편집본입니다. 운영 화면에서 생성·편집·PDF 저장을 지원합니다.</p><p class="note">착장 빈도와 검색 추이는 관심의 단서입니다. 구매 수요는 별도의 판매 데이터로 확인해야 합니다.</p></div>
-<a href="../v2/assets/mono-magazine-v3.jpg"><img loading="lazy" src="../v2/assets/mono-magazine-v3.jpg" alt="트렌드 매거진 화면. 겨울 아우터 분석과 생성·편집·PDF 저장 메뉴"></a>
-</section>
-<section id="agent" class="evidence">
-<div><h2>MD 에이전트</h2><p>수집 현황, 착장 레퍼런스, 트렌드 리포트 조회로 대화를 시작합니다. 예시를 선택하면 질문을 확인하고 수정한 뒤 보낼 수 있습니다.</p><p class="note">기획전 초안 에이전트(CRA)는 설계 단계이며 구현 예정입니다.</p></div>
-<a href="../v2/assets/mono-agent-v3.jpg"><img loading="lazy" src="../v2/assets/mono-agent-v3.jpg" alt="수집 현황과 레퍼런스, 트렌드 리포트 예시가 있는 MD 에이전트 시작 화면"></a>
-</section>
-</main>
-<footer>Kyungmin Jeon · MoNO · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdMM5AMmLo887z35du4X2_xp1FId2mJ-vAGFZ8-FmhJ4u62pA/viewform?usp=pp_url&amp;entry.113500373=MONO+-+%ED%8C%A8%EC%85%98+MD+%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C" target="_blank" rel="noopener">의견 남기기</a></footer>
-<script src="experience.js" defer></script></body>
+<nav aria-label="공개 체험 링크" style="position:fixed;z-index:50;right:16px;top:12px;display:flex;gap:16px;padding:6px 10px;background:#fff">
+<a href="../#index">포트폴리오</a>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSdMM5AMmLo887z35du4X2_xp1FId2mJ-vAGFZ8-FmhJ4u62pA/viewform?usp=pp_url&amp;entry.113500373=MONO+-+%ED%8C%A8%EC%85%98+MD+%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C" target="_blank" rel="noopener">의견 남기기</a>
+</nav>
+<!-- 리퀴드 글래스: 가장자리에서 뒤 화면을 휘게 하고 색을 살짝 갈라지게 한다. 변위 지도는 glass.js가 레일 크기에 맞춰 그린다(크롬·엣지) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <filter id="mono-glass" filterUnits="userSpaceOnUse" x="0" y="0" width="56" height="800" color-interpolation-filters="sRGB">
+  <feImage id="mono-glass-map" x="0" y="0" width="56" height="800" preserveAspectRatio="none" result="map"/>
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="20" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+  <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="19" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+  <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="18" xChannelSelector="R" yChannelSelector="G" result="db"/>
+  <feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>
+  <feBlend in="r" in2="g" mode="screen" result="rg"/>
+  <feBlend in="rg" in2="b" mode="screen"/>
+ </filter>
+</svg>
+<div class="app">
+ <nav class="rail" aria-label="주 메뉴">
+  <a class="logo" href="#/home" title="MONO"><img src="static/mono.png" alt="MONO"></a>
+  <div class="rail-items" id="rail-top"></div>
+  <div class="rail-bottom" id="rail-bottom"></div>
+ </nav>
+ <aside class="side" id="side" aria-label="하위 메뉴"></aside>
+ <main class="main" id="main" tabindex="-1"></main>
+</div>
+<div class="loader" id="loader" role="status" aria-live="polite"><div class='sk-page' aria-hidden='true'><i class='sk sk-tabs'></i><i class='sk sk-title'></i><div class='sk-row sk-blocks'><i class='sk'></i><i class='sk'></i><i class='sk'></i></div><div class='sk-row'><i class='sk'></i><i class='sk'></i><i class='sk'></i></div><div class='sk-row'><i class='sk'></i><i class='sk'></i><i class='sk'></i></div><div class='sk-row'><i class='sk'></i><i class='sk'></i><i class='sk'></i></div></div><span class='sk-text'>불러오는 중</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="job-notifications" class="job-notifications" aria-live="polite"></div>
+<script src="core.js?v=33"></script>
+<script src="glass.js?v=8"></script>
+<script src="views/public-home.js"></script>
+<script src="views/magazine.js"></script>
+<script>MONO.start();</script>
+</body>
 </html>

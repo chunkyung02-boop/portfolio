@@ -199,10 +199,10 @@ function start() {
 
     /* 리본 머리의 위치. 글자가 들어온 뒤(1.1초) 아래에서 올라와 멈추고, 스크롤하면 한 바퀴를 돌아 빠져나간다 */
     if (introStart < 0) { introStart = now; if (hp > .02) introDone = true; }
-    const it = introDone ? 1 : clamp((now - introStart - 1100) / 2600);
+    const it = introDone ? 1 : clamp((now - introStart - 1100) / 4200);
     if (it >= 1) introDone = true;
     const rest = arcOf(372);                                                       // 멈춰 있을 때 머리는 오른쪽 끝
-    const head = outCubic(it) * rest + smooth(hp / .72) * (arcOf(760) - rest + band);
+    const head = outCubic(it) * rest + smooth(hp / .92) * (arcOf(760) - rest + band);
     const drop = H * .125 * (1 - smooth(hp / .3));                                  // 멈춰 있을 때는 이름과 안 겹치게 낮추고, 스크롤하면 원래 길로 돌아온다
 
     let sc = null;
