@@ -438,14 +438,14 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 </style>
 </head>
 <body>
-<a class="mono-logo" href="#top" aria-label="MoNO · 처음으로"><img src="assets/mono_white.png" alt="MoNO 로고"></a>
+<a data-analytics-click="nav:logo" class="mono-logo" href="#top" aria-label="MoNO · 처음으로"><img src="assets/mono_white.png" alt="MoNO 로고"></a>
 <header>
-  <a class="brand" href="#top" id="brand"></a>
+  <a data-analytics-click="nav:home" class="brand" href="#top" id="brand"></a>
   <nav id="nav">
-    <a href="#index" class="keep">Projects</a>
-    <a href="#eval">Evaluation</a>
-    <a href="#about">About</a>
-    <a href="#contact" class="keep">Contact</a>
+    <a data-analytics-click="nav:projects" href="#index" class="keep">Projects</a>
+    <a data-analytics-click="nav:evaluation" href="#eval">Evaluation</a>
+    <a data-analytics-click="nav:about" href="#about">About</a>
+    <a data-analytics-click="nav:contact" href="#contact" class="keep">Contact</a>
   </nav>
 </header>
 
@@ -497,13 +497,13 @@ const index = `
       <div><h4>소개</h4><p id="pdetail"></p></div>
       <div><h4>고른 이유</h4><p id="pwhy"></p></div>
     </div>
-    <button class="arrow prev" type="button" aria-label="이전 프로젝트">${ico('left')}</button>
-    <button class="arrow next" type="button" aria-label="다음 프로젝트">${ico('right')}</button>
-    <div class="dots">${P.map((p, i) => `<button type="button" data-i="${i}" aria-label="${esc(p.title)} 보기"></button>`).join('')}</div>
-    <div class="ctrl"><span id="plink"></span><button id="vbtn" type="button" title="일시정지" aria-label="일시정지"></button></div>
+    <button data-analytics-click="carousel:previous" class="arrow prev" type="button" aria-label="이전 프로젝트">${ico('left')}</button>
+    <button data-analytics-click="carousel:next" class="arrow next" type="button" aria-label="다음 프로젝트">${ico('right')}</button>
+    <div class="dots">${P.map((p, i) => `<button data-analytics-click="project-dot:${esc(p.id)}" type="button" data-i="${i}" aria-label="${esc(p.title)} 보기"></button>`).join('')}</div>
+    <div class="ctrl"><span id="plink"></span><button data-analytics-click="video:toggle" id="vbtn" type="button" title="일시정지" aria-label="일시정지"></button></div>
   </div>
   <ol class="ptabs rv" style="--i:3">
-    ${P.map((p, i) => `<li style="--c:${p.color}"><button type="button" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(p.title)}<i></i></button></li>`).join('')}
+    ${P.map((p, i) => `<li style="--c:${p.color}"><button data-analytics-click="project-tab:${esc(p.id)}" type="button" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(p.title)}<i></i></button></li>`).join('')}
   </ol>
 </section>`;
 
@@ -557,7 +557,7 @@ const darkPart = `
         <div class="certs">
           <h4 class="rv">Certificates &amp; Award</h4>
           <div class="cgrid">
-            ${D.certificates.map((c, i) => `<figure class="rv" style="--i:${i}"><a href="${esc(c.url)}" target="_blank" rel="noopener"><img src="${esc(c.image)}" alt="${esc(c.title)} 증서" loading="lazy"></a><figcaption><b>${esc(c.title)}</b><span>${esc(c.desc)}</span></figcaption></figure>`).join('')}
+            ${D.certificates.map((c, i) => `<figure class="rv" style="--i:${i}"><a data-analytics-click="certificate:${esc(c.title)}" href="${esc(c.url)}" target="_blank" rel="noopener"><img src="${esc(c.image)}" alt="${esc(c.title)} 증서" loading="lazy"></a><figcaption><b>${esc(c.title)}</b><span>${esc(c.desc)}</span></figcaption></figure>`).join('')}
           </div>
         </div>
       </div>
@@ -567,8 +567,8 @@ const darkPart = `
     <div class="cbg" aria-hidden="true"><img src="assets/bg/contact.jpg" alt="" loading="lazy"></div>
     <div class="wrap">
       <p class="msg rv">${esc(C.message)}</p>
-      <div class="row rv" style="--i:1"><a class="mail" id="mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a><button class="copy" id="copy" type="button">복사</button></div>
-      <a class="gh rv" style="--i:2" href="${esc(C.github)}" target="_blank" rel="noopener">${esc(C.github.replace('https://', ''))} ↗</a>
+      <div class="row rv" style="--i:1"><a data-analytics-click="contact:email" class="mail" id="mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a><button data-analytics-click="contact:copy-email" class="copy" id="copy" type="button">복사</button></div>
+      <a data-analytics-click="contact:github" class="gh rv" style="--i:2" href="${esc(C.github)}" target="_blank" rel="noopener">${esc(C.github.replace('https://', ''))} ↗</a>
       <p class="finale" id="finale" aria-label="${esc(C.finale.join(' '))}">${C.finale.map(esc).join('<br>')}</p>
     </div>
   </section>
@@ -577,7 +577,7 @@ const darkPart = `
 
 document.getElementById('top').innerHTML = hero + index + evalPart + dusk + darkPart;
 { const ex = document.createElement('div'); ex.className = 'extnav';
-  ex.innerHTML = [[D.deckUrl, 'Portfolio PDF'], [D.resumeUrl, 'Resume PDF']].map(x => `<a href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]} ↗</a>`).join('');
+  ex.innerHTML = [[D.deckUrl, 'Portfolio PDF'], [D.resumeUrl, 'Resume PDF']].map(x => `<a data-analytics-click="${x[1] === 'Portfolio PDF' ? 'pdf:portfolio' : 'pdf:resume'}" href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]} ↗</a>`).join('');
   document.body.appendChild(ex);
   const pad = () => { document.getElementById('nav').style.paddingRight = (ex.offsetWidth + 28) + 'px'; };
   pad(); addEventListener('resize', pad); document.fonts && document.fonts.ready.then(pad); }
@@ -642,7 +642,7 @@ fitDark(); new ResizeObserver(fitDark).observe(document.body); addEventListener(
     document.getElementById('pwhy').textContent = p.why;
     document.getElementById('pshort').textContent = p.short + (!p.link && p.status ? ` · ${p.status}` : '');
     document.getElementById('plink').innerHTML = p.link
-      ? `<a href="${esc(p.link.url)}" target="_blank" rel="noopener" title="${esc(p.link.label)}" aria-label="${esc(p.title)} ${esc(p.link.label)}">${ico('out')}</a>`
+      ? `<a data-analytics-click="service:${esc(p.id)}" href="${esc(p.link.url)}" target="_blank" rel="noopener" title="${esc(p.link.label)}" aria-label="${esc(p.title)} ${esc(p.link.label)}">${ico('out')}</a>`
       : `<span class="off" title="${esc(p.status || '')}" aria-label="${esc(p.status || '')}">${ico('out')}</span>`;
     info.classList.remove('sw');
   };
@@ -786,6 +786,20 @@ const finale = document.getElementById('finale');
 { const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
   (location.protocol === 'file:' ? load('assets/local-data.js').catch(() => {}) : Promise.resolve())
     .then(() => { load('scene.js?v=2').catch(() => document.documentElement.classList.add('nogl')); load('badge.js').catch(() => {}); }); }
+</script>
+<!-- Inert until HTTP(S): never load analytics from local file previews. -->
+<template id="portfolio-tracker">
+  <script defer src="https://meongmul-presence.chunkyung02.workers.dev/unified/tracker.js" data-site="portfolio"></script>
+</template>
+<script>
+(() => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
+  const config = document.getElementById('portfolio-tracker').content.querySelector('script');
+  const tracker = document.createElement('script');
+  for (const {name, value} of config.attributes) tracker.setAttribute(name, value);
+  document.head.appendChild(tracker);
+})();
 </script>
 </body>
 </html>
