@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/mono_tile.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
 /* =========================================================
@@ -23,8 +23,8 @@
 :root{
   --bg:#E9E9EB; --text:#0F0F0F; --sub:#5F5F64; --line:rgba(15,15,15,.16);
   --accent:#7B4DFF;
-  --display:'Geist','Pretendard',sans-serif;
-  --body:'Pretendard','Geist',system-ui,sans-serif;
+  --display:'Wanted Sans Variable','Pretendard',sans-serif;
+  --body:'Wanted Sans Variable','Pretendard',system-ui,sans-serif;
   --pad:clamp(20px,4.5vw,64px);
   --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -39,7 +39,7 @@ main{position:relative;z-index:2}
 .nogl #gl{display:none}
 *{box-sizing:border-box;margin:0}
 html{background:#E9E9EB;scroll-behavior:smooth}
-body{color:var(--text);background:#E9E9EB;font:400 17px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{color:var(--text);background:#E9E9EB;font:400 17px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
 a{color:inherit}
 img{display:block;max-width:100%}
 header{position:fixed;top:0;left:0;right:0;z-index:4;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);
@@ -283,7 +283,7 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 .copy:hover{border-color:#B9A6FF;color:#B9A6FF}
 .contact .gh{display:inline-block;margin-top:18px;font:500 clamp(16px,1.6vw,20px) var(--display);text-decoration:none;color:var(--sub);border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
 .contact .gh:hover{color:#B9A6FF;border-color:#B9A6FF}
-.finale{margin-top:clamp(80px,12vw,180px);font:400 clamp(38px,7.4vw,124px)/1.02 var(--display);letter-spacing:-.05em}
+.finale{margin-top:clamp(80px,12vw,180px);font:400 clamp(38px,7vw,108px)/1.02 var(--display);letter-spacing:-.05em}
 .finale .w{display:inline-block;white-space:nowrap}
 .finale .ch{display:inline-block}
 .finale.ready .ch{opacity:0;transform:translateY(.45em)}
@@ -348,8 +348,8 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 @keyframes wipePrev{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0% 0;mask-position:0% 0}}
 /* 영상은 16:9 그대로(잘림 없음). 남는 양옆은 영상 가장자리 색을 늘여 채운다. 넓게 녹화한 영상(.wide)은 칸을 꽉 채운다 */
 .slide .edge{position:absolute;inset:0;width:100%;height:100%}
-.slide video{position:relative;display:block;height:100%;aspect-ratio:16/9;margin:0 0 0 auto;object-fit:cover;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%);mask-image:linear-gradient(90deg,transparent,#000 3%)}
+.slide video{position:relative;display:block;height:100%;aspect-ratio:16/9;margin:0 calc(var(--sh) * 16 / 9 * var(--shift,0)) 0 auto;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
 .slide.wide video{width:100%;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
 /* 영상 안 조작 아이콘 (Phosphor, MIT): 바탕 없이 검은색. 어두운 장면에서도 보이도록 흰 번짐을 옅게 두른다 */
 .arrow,.ctrl a,.ctrl button,.ctrl .off{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#141418;text-decoration:none;cursor:pointer;transition:color .3s,transform .3s var(--ease)}
@@ -375,15 +375,41 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 .car.night svg{filter:drop-shadow(0 0 6px rgba(0,0,0,.45))}
 .car.night .ctrl .off{opacity:.4}
 .car.night .dots button{background:#fff}
-/* 영상 위 왼쪽 아래: 프로젝트 소개 (검은색 세미볼드, 어두운 장면에서는 흰색) */
-.pinfo{position:absolute;z-index:6;left:calc(50% - var(--sw) / 2 + 64px);bottom:30px;width:min(460px,calc(var(--sw) - var(--sh) * 16 / 9 - 68px));
-  display:flex;flex-direction:column;gap:clamp(10px,1.9vh,18px);color:#0F0F0F;font-weight:600;pointer-events:none;transition:opacity .35s,color .3s}
+/* 영상 위 왼쪽 아래: 프로젝트 소개. 막 없이 글자 그림자만으로 영상에서 살짝 띄운다 (어두운 장면에서는 흰 글자) */
+.pinfo{position:absolute;z-index:6;left:calc(50% - var(--sw) / 2 + clamp(80px,5.6vw,110px));bottom:calc(var(--sh) * .17);
+  width:min(370px,calc((var(--sw) - var(--sh) * 16 / 9 - clamp(80px,5.6vw,110px)) * .9));
+  display:flex;flex-direction:column;gap:calc(var(--sh) * .045);color:#0F0F0F;font-weight:600;pointer-events:none;transition:opacity .35s,color .3s;
+  text-shadow:0 3px 6px rgba(0,0,0,.2),0 10px 22px rgba(0,0,0,.18)}
 .pinfo.sw{opacity:0}
-.pinfo h3{font:600 clamp(24px,2.3vw,36px)/1.15 var(--display);letter-spacing:-.03em}
-.pinfo .tagline{margin-top:6px;font-size:clamp(14.5px,1.05vw,17px)}
-.pinfo h4{font-size:12.5px;font-weight:700;margin-bottom:2px}
-.pinfo p{font-size:clamp(13px,.82vw,14.5px);line-height:1.58;word-break:keep-all}
-.car.night .pinfo{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.pinfo h3{font:800 clamp(22.5px,2.07vw,34px)/1.15 var(--display);letter-spacing:-.035em;text-shadow:0 4px 8px rgba(0,0,0,.22),0 14px 30px rgba(0,0,0,.2)}
+.pinfo .tagline{margin-top:8px;font-weight:600;font-size:clamp(13px,.95vw,15.3px);line-height:1.55}
+.pinfo h4{font-size:11px;font-weight:800;color:var(--c);margin-bottom:6px}
+.pinfo p{font-weight:500;font-size:clamp(11.7px,.74vw,13px);line-height:1.72;word-break:keep-all}
+/* 풍경 위(넓게 녹화한 영상)에서는 검은 글자가 묻히지 않게 밝은 번짐을 함께 두른다 */
+.car.busy .pinfo,.car.busy .pinfo h3{text-shadow:0 0 3px rgba(255,255,255,.7),0 0 14px rgba(255,255,255,.75),0 8px 18px rgba(0,0,0,.16)}
+.car.busy .pinfo h4{color:#0F0F0F}
+.car.night .pinfo{color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.5)}
+/* ---------- 모델 검증 기록: 가는 선으로 나눈 세 줄 (비교 막대 · 결과 · 한계) ---------- */
+.evl .wrap{max-width:1380px}
+.evl{padding-top:clamp(96px,12vh,128px);padding-bottom:clamp(160px,20vh,200px)}
+.evl h2{margin-bottom:clamp(20px,3vh,32px)}
+.evrow{--c:var(--accent);display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.7fr) minmax(260px,1.15fr);gap:clamp(32px,4vw,72px);padding:clamp(24px,3.6vh,36px) 0;border-top:1px solid var(--line)}
+.evrow h3{font-weight:800;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.03em}
+.evrow .task{margin-top:6px;font-weight:600;font-size:clamp(15px,.86vw,16.5px);line-height:1.5}
+.evrow .cond{margin-top:4px;color:var(--sub);font-weight:500;font-size:clamp(13px,.74vw,14px);line-height:1.6}
+.bars{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.bars li{display:grid;grid-template-columns:144px minmax(0,1fr) 88px;gap:14px;align-items:center;font-size:clamp(13px,.76vw,14.5px);font-weight:500;line-height:1.3;color:var(--sub)}
+.bars i{display:block;height:8px;border-radius:99px;background:#B9B9C0;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease) calc(var(--k) * 110ms + 250ms)}
+.evrow.in .bars i{transform:scaleX(var(--w))}
+.bars b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bars li.pick{color:var(--text);font-weight:800}
+.bars li.pick i{background:var(--c)}
+.bars li.pick b{font-weight:800}
+.result strong{display:block;font:800 clamp(38px,3.6vw,56px)/1 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.result .label{margin-top:8px;font-weight:600;font-size:clamp(14px,.8vw,15.5px);line-height:1.55}
+.result .limit{margin-top:10px;color:var(--sub);font-weight:500;font-size:clamp(12.5px,.72vw,13.5px);line-height:1.65}
+.result .limit b{color:var(--text);margin-right:6px}
+@media (prefers-reduced-motion:reduce){.bars i{transform:scaleX(var(--w));transition:none}}
 .ptabs{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));gap:16px}
 .ptabs button{position:relative;display:flex;gap:10px;align-items:baseline;width:100%;padding:14px 0 6px;background:none;border:0;border-top:1px solid var(--line);text-align:left;cursor:pointer;color:var(--sub);font:500 clamp(15px,1.2vw,18px) var(--display);letter-spacing:-.01em;white-space:nowrap;transition:color .3s}
 .ptabs button:hover{color:var(--text)}
@@ -417,6 +443,7 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
   <a class="brand" href="#top" id="brand"></a>
   <nav id="nav">
     <a href="#index" class="keep">Projects</a>
+    <a href="#eval">Evaluation</a>
     <a href="#about">About</a>
     <a href="#contact" class="keep">Contact</a>
   </nav>
@@ -428,7 +455,7 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 <canvas id="glFront" aria-hidden="true"></canvas>
 <main id="top"></main>
 
-<script src="content.js?v=9"></script>
+<script src="content.js?v=14"></script>
 <script>
 /* =========================================================
    1. 내용 그리기 (content.js → 화면)
@@ -464,7 +491,7 @@ const index = `
 <section class="proj" id="index">
   <h2 class="rv">Projects</h2>
   <div class="car rv" id="car" style="--i:1" role="region" aria-roledescription="carousel" aria-label="프로젝트 홍보 영상">
-    ${P.map((p, i) => `<div class="slide${p.wide ? ' wide' : ''}" data-i="${i}"${p.fill ? ` style="background:${p.fill}"` : ''}>${p.wide || p.fill ? '' : '<canvas class="edge" width="1" height="14" aria-hidden="true"></canvas>'}<video muted playsinline preload="${i ? 'none' : 'auto'}" src="${esc(p.video)}" poster="${esc(p.poster || p.image)}" aria-label="${esc(p.title)} 홍보 영상"></video></div>`).join('')}
+    ${P.map((p, i) => `<div class="slide${p.wide ? ' wide' : ''}" data-i="${i}" style="--shift:${p.shift || 0}${p.fill ? `;background:${p.fill}` : ''}">${p.wide || p.fill ? '' : '<canvas class="edge" width="20" height="14" aria-hidden="true"></canvas>'}<video muted playsinline preload="${i ? 'none' : 'auto'}" src="${esc(p.video)}" poster="${esc(p.poster || p.image)}" aria-label="${esc(p.title)} 홍보 영상"></video></div>`).join('')}
     <div class="pinfo" id="pinfo" aria-live="polite">
       <div><h3 id="pname"></h3><p class="tagline" id="pshort"></p></div>
       <div><h4>소개</h4><p id="pdetail"></p></div>
@@ -480,6 +507,18 @@ const index = `
   </ol>
 </section>`;
 
+/* 모델 검증 기록 */
+const evalPart = `
+<section class="evl" id="eval">
+  <div class="wrap">
+    <h2 class="rv">Evaluation</h2>
+    ${D.evals.map((e, i) => `<div class="evrow rv" style="--c:${e.color};--i:${i}">
+      <div><h3>${esc(e.title)}</h3><p class="task">${esc(e.task)}</p><p class="cond">${esc(e.cond)}</p></div>
+      <ul class="bars">${e.rows.map(([name, v, text], k) => `<li${k === e.pick ? ' class="pick"' : ''}><span>${esc(name)}</span><i style="--w:${(v / e.max).toFixed(3)};--k:${k}"></i><b>${esc(text)}</b></li>`).join('')}</ul>
+      <div class="result"><strong>${esc(e.big)}</strong><p class="label">${esc(e.label)}</p><p class="limit"><b>한계</b>${esc(e.limit)}</p></div>
+    </div>`).join('')}
+  </div>
+</section>`;
 const dusk = '<div class="dusk" id="dusk" aria-hidden="true"></div>';
 
 const C = D.contact, F = D.profile;
@@ -533,10 +572,10 @@ const darkPart = `
       <p class="finale" id="finale" aria-label="${esc(C.finale.join(' '))}">${C.finale.map(esc).join('<br>')}</p>
     </div>
   </section>
-  <footer><span style="display:inline-flex;align-items:center;gap:10px"><img src="assets/mono_black.png" alt="" style="height:30px;width:auto">${esc(D.name)} ${esc(D.nameKo)}</span><span>화면은 AI와 함께 제작했습니다.</span></footer>
+  <footer><span style="display:inline-flex;align-items:center;gap:10px"><img src="assets/mono_black.png" alt="" style="height:30px;width:auto">${esc(D.name)} ${esc(D.nameKo)}</span></footer>
 </div>`;
 
-document.getElementById('top').innerHTML = hero + index + dusk + darkPart;
+document.getElementById('top').innerHTML = hero + index + evalPart + dusk + darkPart;
 { const ex = document.createElement('div'); ex.className = 'extnav';
   ex.innerHTML = [[D.deckUrl, 'Portfolio PDF'], [D.resumeUrl, 'Resume PDF']].map(x => `<a href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]} ↗</a>`).join('');
   document.body.appendChild(ex);
@@ -612,6 +651,7 @@ fitDark(); new ResizeObserver(fitDark).observe(document.body); addEventListener(
     const first = cur < 0, old = cur, back = k < cur;
     if (!first) { vids[old].pause(); bars[old].style.transform = 'scaleX(0)'; vids[i].currentTime = 0; }   // 빠지는 장은 마지막 화면 그대로 나간다
     cur = i;
+    car.classList.toggle('busy', !!P[i].wide);
     const s = slides[i];
     clearTimeout(underT);
     slides.forEach(x => x.classList.remove('on', 'under', 'wipe-next', 'wipe-prev'));
@@ -634,11 +674,11 @@ fitDark(); new ResizeObserver(fitDark).observe(document.body); addEventListener(
     v.addEventListener('ended', () => { if (j === cur) pick(cur + 1); });
     ['seeked', 'timeupdate'].forEach(e => v.addEventListener(e, () => { if (j === cur) shade(); }));
   });
-  slides.forEach((s, j) => {   // 왼쪽 채우기: 영상 왼쪽 끝 한 줄을 폭 1칸짜리 그림에 옮겨 늘여 보여 준다
+  slides.forEach((s, j) => {   // 양옆 채우기: 영상 왼쪽·오른쪽 끝 한 줄을 그림의 절반씩에 옮겨 늘여 보여 준다
     const c = s.querySelector('.edge'); if (!c) return;
     const g = c.getContext('2d'), v = vids[j];
     g.imageSmoothingQuality = 'high';   // 세로 14칸으로 뭉개 방사선 같은 무늬가 가로 줄로 번지지 않게 한다
-    const paint = (src, w, h) => { if (w) g.drawImage(src, 2, 0, 1, h, 0, 0, 1, c.height); };
+    const paint = (src, w, h) => { if (!w) return; g.drawImage(src, 2, 0, 1, h, 0, 0, 10, c.height); g.drawImage(src, w - 3, 0, 1, h, 10, 0, 10, c.height); };
     const frame = () => paint(v, v.videoWidth, v.videoHeight);
     const img = new Image(); img.onload = () => { if (!v.currentTime) paint(img, img.naturalWidth, img.naturalHeight); }; img.src = v.poster;
     if (v.requestVideoFrameCallback) { const loop = () => { frame(); v.requestVideoFrameCallback(loop); }; v.requestVideoFrameCallback(loop); }
@@ -647,8 +687,8 @@ fitDark(); new ResizeObserver(fitDark).observe(document.body); addEventListener(
   });
   tabs.forEach((t, j) => t.querySelector('button').addEventListener('click', () => pick(j)));
   dots.forEach((d, j) => d.addEventListener('click', () => pick(j)));
-  car.querySelector('.prev').addEventListener('click', () => pick(cur - 1));
-  car.querySelector('.next').addEventListener('click', () => pick(cur + 1));
+  car.querySelector('.prev').addEventListener('click', e => { if (e.detail) e.currentTarget.blur(); pick(cur - 1); });
+  car.querySelector('.next').addEventListener('click', e => { if (e.detail) e.currentTarget.blur(); pick(cur + 1); });
   addEventListener('keydown', e => { if (inView && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) pick(cur + (e.key === 'ArrowLeft' ? -1 : 1)); });
   new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) play(); else vids[cur].pause(); }), {threshold: .3}).observe(car);
   icon(userPaused);

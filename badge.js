@@ -39,7 +39,7 @@
   function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
   function slot(x,dark){rr(x,tw/2-96,52,192,30,15);x.fillStyle=dark?'rgba(0,0,0,.6)':'#C9C8D1';x.fill()}
   function sp(x,v){if('letterSpacing' in x)x.letterSpacing=v}
-  const DF='Geist, Pretendard, sans-serif',KF='Pretendard, sans-serif';
+  const DF='"Wanted Sans Variable", Pretendard, sans-serif',KF=DF;
   const gh=D.contact.github.replace('https://','');
   function drawFront(){const x=cF.getContext('2d');
     x.fillStyle='#FFFFFF';x.fillRect(0,0,tw,th);
@@ -70,7 +70,7 @@
   const redraw=()=>{drawFront();drawBack()};redraw();
   photo.onload=()=>{drawFront();if(!raf)draw()};
   photo.src=(window.LOCAL_IMG||{})[src]||src;
-  if(document.fonts){Promise.all(['600 100px Geist','500 40px Geist','500 40px Pretendard'].map(f=>document.fonts.load(f,'Kyungmin 전경민 0123'))).then(redraw,redraw)}
+  if(document.fonts){Promise.all(['600 100px "Wanted Sans Variable"','500 40px "Wanted Sans Variable"'].map(f=>document.fonts.load(f,'Kyungmin 전경민 0123'))).then(redraw,redraw)}
 
   /* 카드 모양: 모서리가 둥근 얇은 판 + 앞뒤 그림판 + 금속 클립 */
   function shape(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);

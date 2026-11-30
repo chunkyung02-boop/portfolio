@@ -85,8 +85,8 @@ function start() {
     const g = cv.getContext('2d');
     g.fillStyle = '#0F0F0F'; g.fillRect(0, 0, cv.width, cv.height);
     g.fillStyle = '#E9E9EB'; g.textBaseline = 'alphabetic';
-    let fs = Math.round(cv.height * (cellH < 200 ? .17 : .075)); g.font = `500 ${fs}px Geist, Pretendard, sans-serif`;
-    while (g.measureText(title).width > cv.width - 120 && fs > 28) { fs -= 4; g.font = `500 ${fs}px Geist, Pretendard, sans-serif`; }
+    let fs = Math.round(cv.height * (cellH < 200 ? .17 : .075)); g.font = `500 ${fs}px "Wanted Sans Variable", Pretendard, sans-serif`;
+    while (g.measureText(title).width > cv.width - 120 && fs > 28) { fs -= 4; g.font = `500 ${fs}px "Wanted Sans Variable", Pretendard, sans-serif`; }
     g.fillText(title, 56, cv.height - 56);
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return tex;

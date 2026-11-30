@@ -22,6 +22,7 @@ window.PORTFOLIO = {
      - detail: 소개 / why: 고른 이유 (두세 줄을 넘기지 않기)
      - dark: 영상이 어두운 구간 [[시작초, 끝초]] (그동안 영상 위 아이콘이 흰색)
      - fill: 영상 왼쪽 빈 곳을 한 가지 색으로 채울 때만
+     - shift: 영상을 오른쪽 끝에서 안쪽으로 당기는 정도 (영상 폭 대비)
      - wide: 가로로 넓게 녹화한 영상이면 true (칸을 꽉 채움) / poster: 영상 첫 화면이 image와 다를 때만
      - video: 반복 재생할 홍보 영상 / image: 영상 첫 화면(리본 카드에도 쓰임)
      - link 가 없으면 status 로 상태만 표시 */
@@ -30,25 +31,25 @@ window.PORTFOLIO = {
       short: "매일의 패션 트렌드를 매거진으로 정리하는 AI MD",
       detail: "SNS와 무신사 스냅의 착장 사진을 모아 자주 보이는 특징과 관심의 변화를 조사하고, 근거를 담은 트렌드 매거진으로 정리합니다. 개인 프로젝트.",
       why: "트렌드 조사와 상품 기획이 따로 흩어져, 모은 자료가 기획으로 이어지지 않는 문제를 풀고 싶었습니다.",
-      video: "assets/video/mono.mp4", fill: "#fff", image: "assets/video/mono-poster.jpg",
+      video: "assets/video/mono.mp4", shift: 0.03, fill: "#fff", image: "assets/video/mono-poster.jpg",
       link: { label: "데모 보기", url: "https://chunkyung02-boop.github.io/portfolio/v2/mono-demo.html" } },
     { id: "kucanto", title: "Kucanto", color: "#FF6A2B",
       short: "재료 확인부터 조리까지, 말로 안내하는 AI 요리 코치",
       detail: "음성과 카메라로 재료를 확인하고 조리 단계를 말로 안내합니다. 확신이 낮으면 다시 비추게 합니다. 2인 팀에서 재료 판정과 모델 비교를 맡았습니다.",
       why: "요리 영상 16편의 댓글 4,049건을 살펴보니 대체 재료를 묻는 질문이 87건 있었습니다. 영상을 멈추지 않고 답을 듣게 하려 했습니다.",
-      video: "assets/video/kucanto.mp4", image: "assets/video/kucanto-poster.jpg",
-      link: { label: "데모 보기", url: "https://chunkyung02-boop.github.io/portfolio/kucanto-demo/" } },
+      video: "assets/video/kucanto.mp4", shift: 0.14, image: "assets/video/kucanto-poster.jpg",
+      link: { label: "Kucanto 체험하기", url: "https://kucanto.tail773639.ts.net/" } },
     { id: "tiniping", title: "Tiniping Classifier", color: "#F2559B",
       short: "사진 한 장으로 티니핑 이름을 찾아 주는 판별 서비스",
       detail: "사진 한 장으로 68종 가운데 이름을 찾습니다. 두 모델이 함께 확신할 때만 바로 답하고, 아니면 후보 3개를 보여 줍니다. 2인 팀에서 모델 학습과 평가를 주도했습니다.",
       why: "“이 캐릭터 이름이 뭐예요?”라는 질문이 실제로 많았습니다. 닮은 캐릭터가 많아 사진만으로 찾기 어려운 점에서 시작했습니다.",
-      video: "assets/video/tiniping.mp4", dark: [[11, 14]], image: "assets/video/tiniping-poster.jpg",
+      video: "assets/video/tiniping-v2.mp4", shift: 0.09, dark: [[11, 14]], image: "assets/video/tiniping-poster.jpg",
       status: "배포 준비 중" },
     { id: "nolda", title: "NOLDA", color: "#14A06F",
       short: "취향을 읽어 마포구 여가 코스를 짜 주는 웹앱",
       detail: "사진과 유튜브 기록으로 취향을 읽고, 고른 시간에 맞는 마포구 여가 코스를 만듭니다. 3인 팀에서 기획과 UI/UX를 맡았습니다.",
       why: "청년 여가 소비 데이터 분석에서 출발했습니다. 조건을 매번 고르는 번거로움을 취향 분석으로 줄이려 했습니다.",
-      video: "assets/video/nolda.mp4", image: "assets/video/nolda-poster.jpg",
+      video: "assets/video/nolda.mp4", shift: 0.14, image: "assets/video/nolda-poster.jpg",
       link: { label: "서비스 열기", url: "https://nolda-space.vercel.app" } },
     { id: "meongmul", title: "멍물", color: "#2A9FB8",
       short: "파도 소리를 들으며 잠깐 쉬어 가는 3D 바다 쉼터",
@@ -56,6 +57,26 @@ window.PORTFOLIO = {
       why: "도심 밖으로 잠깐 나가는 기분을, 설치 없이 브라우저에서 바로 느낄 수 있게 하려 했습니다.",
       video: "assets/video/meongmul-wide3.mp4", poster: "assets/video/meongmul-wide3-poster.jpg", wide: true, image: "assets/video/meongmul-poster.jpg",
       link: { label: "서비스 열기", url: "https://teum-beach.pages.dev" } }
+  ],
+
+  /* 모델 검증 기록: 숫자는 portfolio.pdf와 각 프로젝트 평가 기록에 있는 것만 씁니다.
+     - rows: 비교 대상 [이름, 값, 표시 글자] / pick: 고른 줄 번호(0부터) / max: 막대 끝 값 */
+  evals: [
+    { title: "MONO", color: "#7B4DFF", task: "상품 검색 방식 비교",
+      cond: "스타일 질문 28개 · 상위 10개 중 딱 맞는 상품 비율", max: 100, pick: 3,
+      rows: [["키워드 (기준선)", 36.1, "36.1%"], ["FashionCLIP 글", 49.6, "49.6%"], ["SigLIP 사진", 63.2, "63.2%"], ["FashionCLIP 사진", 65.4, "65.4%"]],
+      big: "65.4%", label: "고른 방식. 키워드 검색은 36.1%",
+      limit: "사진 두 모델의 차이는 우연과 구분되지 않음. 1회 실행, 정답은 AI 판정(사람 확인 140건과 일치 55.7%)." },
+    { title: "Kucanto", color: "#FF6A2B", task: "재료 판정에서 API를 부르는 횟수",
+      cond: "시험지 3종 1,459문제", max: 589, pick: 1,
+      rows: [["이전 설정", 589, "589회"], ["로컬 우선", 61, "61회"]],
+      big: "91.2%", label: "정답률 유지 (이전 설정 91.1%)",
+      limit: "익힘 판정은 모든 모델이 31문제 중 18~22개만 맞혀 제외. 실제 사용자의 완주는 미확인." },
+    { title: "Tiniping Classifier", color: "#F2559B", task: "분류 모델 후보 비교",
+      cond: "애니메이션 장면 5-Fold 교차검증 · ±는 편차", max: 100, pick: 0,
+      rows: [["SigLIP2", 98.7, "98.7 ±2.7"], ["ConvNeXt V2", 96.7, "96.7 ±3.7"], ["DINOv2-L", 94.0, "94.0 ±2.5"]],
+      big: "98.8%", label: "완성 모델, 68종 시험 1,360장. 실제 장난감 사진은 94.0%",
+      limit: "1·2위는 편차 범위가 겹쳐 그림체 변화에 강한 계열을 선택. 흔들린 사진은 85.8%로 가장 약함." }
   ],
 
   about: {
