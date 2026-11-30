@@ -32,7 +32,7 @@ window.PORTFOLIO = {
       detail: "SNS와 무신사 스냅의 착장 사진을 모아 자주 보이는 특징과 관심의 변화를 조사하고, 근거를 담은 트렌드 매거진으로 정리합니다. 개인 프로젝트.",
       why: "트렌드 조사와 상품 기획이 따로 흩어져, 모은 자료가 기획으로 이어지지 않는 문제를 풀고 싶었습니다.",
       video: "assets/video/mono.mp4", shift: 0.03, fill: "#fff", image: "assets/video/mono-poster.jpg",
-      link: { label: "데모 보기", url: "https://chunkyung02-boop.github.io/portfolio/v2/mono-demo.html" } },
+      link: { label: "MONO 체험하기", url: "https://chunkyung02-boop.github.io/portfolio/mono/" } },
     { id: "kucanto", title: "Kucanto", color: "#FF6A2B",
       short: "재료 확인부터 조리까지, 말로 안내하는 AI 요리 코치",
       detail: "음성과 카메라로 재료를 확인하고 조리 단계를 말로 안내합니다. 확신이 낮으면 다시 비추게 합니다. 2인 팀에서 재료 판정과 모델 비교를 맡았습니다.",

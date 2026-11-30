@@ -17,7 +17,7 @@ window.PORTFOLIO_CASES = {
       "links": [
         {
           "label": "공개 데모",
-          "url": "mono-demo.html"
+          "url": "../mono/"
         },
         {
           "label": "GitHub",
