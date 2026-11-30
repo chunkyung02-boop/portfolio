@@ -44,7 +44,7 @@ window.PORTFOLIO = {
       detail: "사진 한 장으로 68종 가운데 이름을 찾습니다. 두 모델이 함께 확신할 때만 바로 답하고, 아니면 후보 3개를 보여 줍니다. 2인 팀에서 모델 학습과 평가를 주도했습니다.",
       why: "“이 캐릭터 이름이 뭐예요?”라는 질문이 실제로 많았습니다. 닮은 캐릭터가 많아 사진만으로 찾기 어려운 점에서 시작했습니다.",
       video: "assets/video/tiniping-v2.mp4", shift: 0.09, dark: [[11, 14]], image: "assets/video/tiniping-poster.jpg",
-      status: "배포 준비 중" },
+      link: { label: "티니핑 체험하기", url: "https://huggingface.co/spaces/Kyungmin-Jeon/tiniping-classifier" } },
     { id: "nolda", title: "NOLDA", color: "#14A06F",
       short: "취향을 읽어 마포구 여가 코스를 짜 주는 웹앱",
       detail: "사진과 유튜브 기록으로 취향을 읽고, 고른 시간에 맞는 마포구 여가 코스를 만듭니다. 3인 팀에서 기획과 UI/UX를 맡았습니다.",
