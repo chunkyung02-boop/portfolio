@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>데이터 수집</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="style.css?v=16"></head><body>
+<div id="boot" class="boot" role="status" aria-label="불러오는 중"><div class="sk-boot" aria-hidden="true"><div class='sk-col'><i></i><i></i><i></i><i></i></div><div class='sk-col'><i></i><i></i><i></i><i></i></div><div class='sk-col'><i></i><i></i><i></i><i></i></div><div class='sk-col'><i></i><i></i><i></i><i></i></div><div class='sk-col'><i></i><i></i><i></i><i></i></div><div class='sk-col'><i></i><i></i><i></i><i></i></div></div></div>
+<header><div><h1>데이터 수집</h1><p id="subtitle">웹 수집은 Ego Lite에서 실행돼요. 로그인이 필요한 플랫폼은 Ego Lite에서 로그인해 주세요.</p></div>
+<div class="head-side"><nav class="seg" aria-label="화면 선택"><button id="tab-status" aria-pressed="true">도구 상태</button><button id="tab-files" aria-pressed="false">파일 탐색기</button><button id="tab-settings" aria-pressed="false">수집 조건</button></nav></div></header>
+
+<div id="view-status"><div class="split"><div class="split-main">
+<div class="bar"><span id="updated" class="muted"></span><span class="bar-actions"><button id="start-all" class="primary">전체 병렬 시작</button><button id="stop-all" class="danger">전체 중단</button></span></div>
+<p id="job-feedback" class="job-feedback" role="status" hidden></p>
+<section class="kpis" id="kpis" aria-label="도구 상태 요약"></section>
+<section id="alerts" class="alerts" hidden aria-label="막힌 곳"></section>
+<div class="acc"><button type="button" class="acc-btn" aria-expanded="true" aria-controls="auto-detail">자동 실행</button><section class="detail" id="auto-detail" aria-label="자동 실행"></section></div>
+<div class="platform-head">
+ <h2 id="platform-heading">플랫폼별 도구 상태</h2>
+ <div class="status-filter" id="status-filter" role="group" aria-label="수집 상태 필터">
+  <button type="button" data-status="all" aria-pressed="true">전체</button>
+  <button type="button" data-status="running" aria-pressed="false">작동 중</button>
+  <button type="button" data-status="error" aria-pressed="false">오류</button>
+  <button type="button" data-status="done" aria-pressed="false">완료</button>
+  <button type="button" data-status="idle" aria-pressed="false">대기</button>
+ </div>
+</div>
+<section class="grid" id="cards" aria-labelledby="platform-heading"><div class='sk-col' aria-hidden='true'><i></i><i></i><i></i><i></i></div><div class='sk-col' aria-hidden='true'><i></i><i></i><i></i><i></i></div><div class='sk-col' aria-hidden='true'><i></i><i></i><i></i><i></i></div><div class='sk-col' aria-hidden='true'><i></i><i></i><i></i><i></i></div><div class='sk-col' aria-hidden='true'><i></i><i></i><i></i><i></i></div><div class='sk-col' aria-hidden='true'><i></i><i></i><i></i><i></i></div></section>
+<p id="cards-empty" class="empty" role="status" hidden>이 상태의 플랫폼이 없어요.</p>
+<div class="acc"><button type="button" class="acc-btn" aria-expanded="true" aria-controls="cycle-detail">정제·특징값 사이클</button><section class="detail" id="cycle-detail" aria-label="정제·특징값 사이클"></section></div>
+<div class="acc"><button type="button" class="acc-btn" aria-expanded="true" aria-controls="ig-detail">인스타그램 진행</button><section class="detail" id="ig-detail" aria-label="인스타그램 진행"></section></div>
+<div class="acc"><button type="button" class="acc-btn" aria-expanded="true" aria-controls="log-detail">최근 로그</button><section class="detail" id="log-detail" aria-label="최근 로그"></section></div>
+</div>
+<aside class="data-side" aria-label="수집된 데이터">
+<h2 class="data-heading">수집 데이터</h2>
+<section class="kpis" id="kpis-data" aria-label="수집된 데이터 요약"></section>
+<section class="cal" id="cal" aria-label="신규 수집 달력"></section>
+</aside></div>
+<div class="acc"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="daily-detail">날짜별 수집 현황</button><section class="detail" id="daily-detail" aria-label="날짜별 수집 현황"></section></div>
+</div>
+<div id="view-files" hidden>
+<div class="fx">
+ <section class="fx-list" aria-label="폴더와 파일">
+  <nav id="crumbs" class="crumbs" aria-label="현재 위치"></nav>
+  <div class="fx-tools"><input id="fx-filter" type="search" placeholder="이 폴더에서 이름 찾기" aria-label="이름 찾기"><button id="fx-up">위로</button><button id="fx-reload">다시 읽기</button></div>
+  <div class="fx-scroll"><table id="fx-table"><thead><tr><th>이름</th><th class="r">크기</th><th>수정</th></tr></thead><tbody></tbody></table></div>
+  <p id="fx-count" class="muted"></p>
+ </section>
+ <section class="fx-view" aria-label="미리보기"><div id="pv-empty" class="empty">왼쪽에서 파일을 선택하면 여기에 표로 보여줘요.<br>csv와 xlsx는 시트처럼, 이미지는 그림으로, json·로그는 글로 열려요.</div><div id="pv" hidden></div></section>
+</div>
+</div>
+<div id="view-settings" hidden><div id="st-wrap" class="st"></div></div>
+<script src="../shim.js"></script><script src="app.js?v=16"></script><script src="settings.js"></script><script src="files.js?v=2"></script></body></html>

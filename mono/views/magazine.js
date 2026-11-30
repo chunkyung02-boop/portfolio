@@ -292,10 +292,16 @@
   label: '트렌드 매거진 리포트', icon: 'reports',
   async render(box, ctx) {
    const edition = ctx.params.edition || '';
-   const offline = true;
-   const selected = edition === 'sample' ? 'sample' : 'season';
-   const paths = {season: 'magazine-fw-2026.json', sample: 'magazine.json'};
-   const current = {edition: selected, report: await api(paths[selected])};
+   let current, offline = false;
+   try {
+    current = await api('/api/magazine' + (edition ? '?edition=' + encodeURIComponent(edition) : ''));
+   } catch (error) {
+    if (error.message !== 'not_found') throw error;
+    offline = true;
+    const paths = {season: '/magazine-fw-2026.json', sample: '/magazine.json', agent: '/magazine-agent-draft.json'};
+    const selected = Object.hasOwn(paths, edition) ? edition : 'season';
+    current = {edition: selected, report: await api(paths[selected])};
+   }
    // 문장 앞의 (추정) 표시는 보여 주지 않는다. 출처 없는 문장이 해석이라는 안내는 맥락 장 아래에 한 번만 둔다
   const report = withoutGuessMarks(current.report);
    const root = el('article', 'mg');
@@ -313,9 +319,210 @@
     navigation.append(link);
    }
    const controls = el('div', 'mg-controls');
-   controls.append(print);
-   toolbar.append(navigation, controls);
-   const layout = el('div', 'mg-layout');
+   const generate = el('button', '', '매거진 생성');
+   generate.type = 'button';
+   const edit = el('button', '', '편집');
+   edit.type = 'button';
+   const approve = el('button', '', current.approved_at ? '상품·조건 추가 승인' : '기획전용 승인');
+   approve.type = 'button';
+   approve.disabled = offline || !current.report.trends.some(trend => trend.sourcing);
+   const studio = el('a', '', '기획전 초안 열기');
+   studio.hidden = !current.approved_at;
+   if (current.approval_id) studio.href = '#/studio/' + current.approval_id;
+   approve.onclick = () => {
+    const dialog = el('dialog', 'cra-dialog');
+    const form = el('form', 'cra-form');
+    const theme = el('select');
+    current.report.trends.filter(trend => trend.sourcing).forEach(trend => {
+     theme.append(el('option', '', trend.name));
+    });
+    const field = (name, input) => {
+     const label = el('label', '', name);
+     label.append(input);
+     input.required = true;
+     return label;
+    };
+    const target = el('input'), conditions = el('textarea'), guide = el('textarea');
+    const products = el('div', 'cra-form');
+    const add = el('button', 'btn', '상품 추가');
+    add.type = 'button';
+    add.onclick = () => {
+     if (products.children.length >= 15) return;
+     const row = el('fieldset', 'cra-products');
+     for (const [name, label, type] of [
+      ['title', '상품명', 'text'], ['url', '상품 링크', 'url'],
+      ['list_price', '정상가(원)', 'number'], ['sale_price', '판매가(원)', 'number'],
+      ['cost', '원가(원)', 'number'], ['stock', '재고(개)', 'number'],
+     ]) {
+      const input = el('input');
+      input.name = name; input.type = type;
+      if (type === 'number') { input.min = 0; input.max = 1000000000; input.step = 1; }
+      row.append(field(label, input));
+     }
+     const remove = el('button', 'btn', '상품 삭제');
+     remove.type = 'button';
+     remove.onclick = () => row.remove();
+     row.append(remove);
+     products.append(row);
+    };
+    add.onclick();
+    const cancel = el('button', 'btn', '닫기');
+    cancel.type = 'button'; cancel.onclick = () => dialog.close();
+    const submit = el('button', 'btn dark', '상품·조건 확정 및 승인');
+    const message = el('p', 'rp-error');
+    message.setAttribute('role', 'status');
+    form.append(el('h2', '', '기획전 인계'), field('트렌드', theme), field('대상 고객', target),
+     field('협력사 조건', conditions), field('브랜드 가이드·금지 문구', guide), products, add, message, submit, cancel);
+    form.onsubmit = async event => {
+     event.preventDefault();
+     submit.disabled = true;
+     message.textContent = '';
+     try {
+      const rows = [...products.children].map(row => Object.fromEntries([...row.querySelectorAll('input')]
+       .map(input => [input.name, input.type === 'number' ? input.valueAsNumber : input.value])));
+      const saved = await api('/api/magazine', {action: 'approve', edition: current.edition, revision: current.revision,
+       theme: theme.value, target: target.value, conditions: conditions.value, guide: guide.value, products: rows});
+      approve.textContent = '상품·조건 추가 승인';
+      studio.hidden = false;
+      dialog.close();
+      MONO.toast(saved.campaign_error ? '승인했습니다. 기획전 제작을 시작하지 못했습니다: ' + saved.campaign_error
+       : '승인했습니다. 기획전 제작을 시작했습니다. 기획전 초안에서 확인할 수 있습니다.');
+     } catch (error) {
+      message.textContent = error.message;
+     } finally {
+      submit.disabled = false;
+     }
+    };
+    dialog.append(form);
+    dialog.addEventListener('close', () => dialog.remove(), {once: true});
+    document.body.append(dialog);
+    dialog.showModal();
+   };
+   const status = el('p', 'mg-status');
+   status.setAttribute('role', 'status');
+   const progressRow = el('div', 'mg-progress');
+   progressRow.hidden = true;
+   const spinner = el('span', 'mg-spinner');
+   spinner.setAttribute('aria-hidden', 'true');
+   const percent = el('strong');
+   const meter = el('progress');
+   meter.max = 100;
+   meter.setAttribute('aria-label', '매거진 생성 진행률');
+   progressRow.append(spinner, meter, percent);
+   const history = el('details', 'mg-history');
+   const historyTitle = el('summary', '', '매거진 생성 목록');
+   const runList = el('ul');
+   history.append(historyTitle, runList);
+   let lastRuns = '', timer, starting = false, tracked = '', polling = false;
+   const statusLabel = {running: '생성 중', completed: '저장 완료', failed: '실패', interrupted: '중단'};
+   async function refreshRuns() {
+    if (polling) return;
+    polling = true;
+    clearTimeout(timer);
+    try {
+     const {runs} = await api('/api/magazine/runs');
+     const active = runs.find(run => run.status === 'running');
+     const selected = runs.find(run => run.id === tracked) || runs[0];
+     generate.disabled = starting || Boolean(active);
+     edit.disabled = starting || Boolean(active) || current.historical;
+     progressRow.hidden = !active;
+     if (active) {
+      meter.value = active.percent;
+      percent.textContent = active.percent + '%';
+     }
+     if (!starting) {
+      const message = active ? active.stage : selected
+       ? statusLabel[selected.status] + (selected.percent === 100 ? ' · 100%' : '') + (selected.title ? ' · ' + selected.title : selected.error ? ' · ' + selected.error : '')
+       : current.has_draft ? '이전에 저장한 편집본이 있습니다.' : '생성한 매거진이 없습니다.';
+      if (status.textContent !== message) status.textContent = message;
+     }
+     const key = JSON.stringify(runs.map(({percent, stage, ...run}) => run));
+     if (key !== lastRuns) {
+      lastRuns = key;
+      historyTitle.textContent = '매거진 생성 목록 (' + runs.length + ')';
+      runList.replaceChildren(...runs.map(run => {
+       const item = el('li');
+       const time = new Date(run.started_at).toLocaleString('ko-KR');
+       item.append(el('span', 'mg-run-meta', time + ' · ' + statusLabel[run.status]));
+       if (run.status === 'completed') {
+        const link = el('a', '', run.title);
+        link.href = '#/magazine?edition=' + encodeURIComponent(run.id);
+        item.append(link);
+       } else if (run.error) {
+        item.append(el('span', '', run.error));
+       }
+       const trace = el('a', 'mg-trace-link', '실행 분석');
+       trace.href = '#/trace/workflow?run=' + encodeURIComponent(run.id);
+       item.append(trace);
+       return item;
+      }));
+      if (!runs.length) {
+       const item = el('li', '', current.has_draft ? '저장된 편집본이 있습니다.' : '생성 기록이 없습니다.');
+       if (current.has_draft) {
+        const link = el('a', '', '저장된 편집본 열기');
+        link.href = '#/magazine?edition=agent';
+        item.append(link);
+       }
+       runList.append(item);
+      }
+     }
+    } catch (error) {
+     if (!starting) status.textContent = '생성 상태를 확인하는 중 · ' + error.message;
+    } finally {
+     polling = false;
+     if (root.isConnected) timer = setTimeout(refreshRuns, 2500);
+    }
+   }
+   if (offline) {
+    generate.disabled = edit.disabled = true;
+    status.textContent = '서버를 다시 시작하면 생성과 편집을 사용할 수 있습니다.';
+   }
+   const showDraft = async message => {
+    MONO.toast(message);
+    if (!box.isConnected) return;
+    if (location.hash === '#/magazine?edition=agent') await this.render(box, {params: {edition: 'agent'}});
+    else MONO.go('magazine', '', {edition: 'agent'});
+   };
+   generate.addEventListener('click', async () => {
+    starting = true;
+    generate.disabled = edit.disabled = true;
+    status.textContent = '생성 요청 중…';
+    try {
+     const result = await api('/api/magazine', {action: 'generate'});
+     tracked = result.id;
+     history.open = true;
+     starting = false;
+     await refreshRuns();
+    } catch (error) {
+     starting = false;
+     generate.disabled = edit.disabled = false;
+     status.textContent = '생성 실패 · ' + error.message;
+    }
+   });
+   edit.addEventListener('click', () => {
+    const form = editor(report, async patch => {
+     await api('/api/magazine', {action: 'edit', edition: current.edition, revision: current.revision, text: patch});
+     await showDraft('편집 내용을 저장했습니다');
+    }, () => { box.replaceChildren(layout); refreshRuns(); });
+    box.replaceChildren(form);
+    form.querySelector('textarea').focus();
+   });
+   // 후보 넣기·빼기 설정(다음 생성부터 적용). 리포트 화면이 없어져 매거진으로 옮김
+   const adjust = el('button', '', '후보·검색어 설정');
+   adjust.type = 'button';
+   adjust.addEventListener('click', async () => {
+    try { await MONO.openG3Adjustments(); } catch (error) { status.textContent = error.message; }
+   });
+   controls.append(studio, print);
+   toolbar.append(navigation, controls, status, progressRow);
+   if (report.context_missing) toolbar.append(el('p', 'mg-status', '이번 호는 배경 조사에 실패해 시장 동향·발생 배경·브랜드 사례·전망이 빠졌어요. 다시 생성하면 채워져요.'));
+   const layout = el('div', 'mg-layout');  // 생성 목록은 매거진(.mg) 밖 왼쪽 기둥. 인쇄본에도 안 들어간다
+   if (!offline) {
+    history.open = matchMedia('(min-width: 1200px)').matches;
+    layout.append(history);
+    edit.disabled = current.historical;
+    setTimeout(refreshRuns, 0);
+   }
 
    // 표지: 첫 트렌드의 리드 사진과 마스트헤드·제목·총평
    const cover = el('header', 'mg-page mg-cover');

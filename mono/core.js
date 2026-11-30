@@ -25,7 +25,7 @@
  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
  const svg = name => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICONS[name] || ''; return s; };
  const n = v => (v === null || v === undefined || v === '') ? '-' : Number(v).toLocaleString('ko-KR');
- const img = path => path ? '/collect/api/raw?path=' + encodeURIComponent(path) : '';
+ const img = path => /^(https?:|data:)/.test(path || '') ? path : '';
  const views = {}, order = [];
  let loaderTimer = 0, toastTimer = 0, renderToken = 0;
  let prevIdx = -1;
@@ -61,7 +61,10 @@
   location.hash = '#/' + section + (sub ? '/' + encodeURIComponent(sub) : '') + (q ? '?' + q : '');
  }
 
- const groups = {};
+ const groups = {
+  references: { label: '레퍼런스 탐색', items: ['references', 'accounts', 'stores', 'promos', 'trends'] },
+  studio: { label: '작업', items: ['studio', 'magazine'] },
+ };
  function sectionLabel(key) {
   return { accounts: '계정 탐색' }[key] || views[key].label;
  }

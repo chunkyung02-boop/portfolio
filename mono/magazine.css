@@ -272,5 +272,16 @@
  .mg-plot {height:20mm;margin-top:2mm}
  .mg-chart-table {display:none}
  .mg-copy,.mg-cases li {break-inside:avoid}
+ .mg-photos img,.mg-pair img {object-position:50% 12%}  /* 가로로 잘릴 때 머리가 남게 위쪽을 살린다 */
+ /* 배경 조사 내용이 있으면 한 쪽에 안 들어간다. 사진 쪽과 글 쪽 두 장으로 나눠 둘 다 채운다 */
+ .mg-detail:has(.mg-origin) > .mg-body {break-before:page;font-size:9pt}
+ .mg-detail:has(.mg-origin) > .mg-photos figure:first-child img {height:130mm}
+ .mg-detail:has(.mg-origin) > .mg-photos figure:not(:first-child) img {height:75mm}
+ .mg-detail:has(.mg-origin) > .mg-pair img {height:75mm}
+ .mg-detail[data-spread="split"]:has(.mg-origin) > .mg-photos {grid-template-columns:1fr 1fr}
+ .mg-detail[data-spread="split"]:has(.mg-origin) > .mg-photos figure:first-child {grid-column:1/-1}
+ .mg-detail[data-spread="split"]:has(.mg-origin) > .mg-photos figure:first-child img {height:125mm}
+ .mg-detail[data-spread="split"]:has(.mg-origin) > .mg-photos figure:not(:first-child) img {height:75mm}
+ .mg-detail:has(.mg-origin) .mg-origin .mg-claim p {font-size:10pt}
  .mg-jump-copy span {font-size:8.5pt}
 }

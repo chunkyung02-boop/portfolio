@@ -1,22 +1,19 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MONO 대시보드</title>
 <link rel="icon" href="static/mono.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="app.css?v=109">
+<link rel="stylesheet" href="app.css?v=113">
+<link rel="stylesheet" href="trend_g.css?v=2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel='stylesheet' href='magazine.css?v=18'>
+<link rel='stylesheet' href='magazine.css?v=20'>
 </head>
 <body>
-<nav aria-label="공개 체험 링크" style="position:fixed;z-index:50;right:16px;top:12px;display:flex;gap:16px;padding:6px 10px;background:#fff">
-<a href="../#index">포트폴리오</a>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSdMM5AMmLo887z35du4X2_xp1FId2mJ-vAGFZ8-FmhJ4u62pA/viewform?usp=pp_url&amp;entry.113500373=MONO+-+%ED%8C%A8%EC%85%98+MD+%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C" target="_blank" rel="noopener">의견 남기기</a>
-</nav>
 <!-- 리퀴드 글래스: 가장자리에서 뒤 화면을 휘게 하고 색을 살짝 갈라지게 한다. 변위 지도는 glass.js가 레일 크기에 맞춰 그린다(크롬·엣지) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
  <filter id="mono-glass" filterUnits="userSpaceOnUse" x="0" y="0" width="56" height="800" color-interpolation-filters="sRGB">
@@ -43,10 +40,38 @@
 <div class="loader" id="loader" role="status" aria-live="polite"><div class='sk-page' aria-hidden='true'><i class='sk sk-tabs'></i><i class='sk sk-title'></i><div class='sk-row sk-blocks'><i class='sk'></i><i class='sk'></i><i class='sk'></i></div><div class='sk-row'><i class='sk'></i><i class='sk'></i><i class='sk'></i></div><div class='sk-row'><i class='sk'></i><i class='sk'></i><i class='sk'></i></div><div class='sk-row'><i class='sk'></i><i class='sk'></i><i class='sk'></i></div></div><span class='sk-text'>불러오는 중</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="job-notifications" class="job-notifications" aria-live="polite"></div>
+<script src="shim.js"></script>
 <script src="core.js?v=33"></script>
 <script src="glass.js?v=8"></script>
-<script src="views/public-home.js"></script>
-<script src="views/magazine.js"></script>
+<script src="views/home.js?v=2"></script>
+<script src="views/collect.js"></script>
+<script src="views/agent.js?v=3"></script>
+<script src="views/references.js"></script>
+<script src="views/accounts.js"></script>
+<script src="views/stores.js"></script>
+<script src="views/promos.js?v=3"></script>
+<script src="views/trends.js"></script>
+<script src="views/board.js?v=2"></script>
+<script src="views/picker.js?v=1"></script>
+<script src="views/studio.js?v=9"></script>
+<script src="views/boards.js"></script>
+<script src="views/trend_g.js?v=4"></script>
+<script src="views/trace.js?v=30"></script>
+<script src="views/datamap.js?v=3"></script>
+<script src="views/costs.js?v=6"></script>
+<script src="views/errors.js?v=1"></script>
+<script src="views/rawdata.js?v=16"></script>
+<script src="views/prompts.js?v=3"></script>
+<script src="views/dev.js?v=4"></script>
+<script src='views/magazine.js?cb=1&v=18'></script>
 <script>MONO.start();</script>
+<script src="public.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
