@@ -442,6 +442,38 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 }
 
 </style>
+<style>
+/* Project-to-About transition: layered light trails resolve into a textured, warm dark field. */
+.darkbg{
+  background-color:#171714;
+  background-image:linear-gradient(180deg,rgba(18,18,17,.91),rgba(21,21,19,.94)),url('assets/bg/white-fabric.webp');
+  background-size:cover,cover;background-position:center,center 38%;
+}
+.dusk{position:relative;isolation:isolate;overflow:hidden;background:
+  radial-gradient(ellipse 80% 42% at 50% 0%,rgba(242,239,230,.28),transparent 70%),
+  linear-gradient(180deg,rgba(15,15,15,0) 0%,rgba(15,15,15,.12) 18%,rgba(15,15,15,.48) 52%,#171714 100%)}
+.dusk::before,.dusk::after{content:"";position:absolute;z-index:-1;inset:-28% -12%;pointer-events:none;will-change:transform,opacity}
+.dusk::before{background:radial-gradient(ellipse at 34% 40%,rgba(229,219,196,.48),transparent 44%),radial-gradient(ellipse at 68% 56%,rgba(183,174,155,.34),transparent 42%);filter:blur(36px);transform:translate3d(calc(var(--entry,0)*-5vw),calc(var(--entry,0)*8vh),0) scale(calc(1 + var(--entry,0)*.18));opacity:calc(1 - var(--entry,0)*.22)}
+.dusk::after{inset:-15% -30%;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.24) 47%,rgba(255,255,255,.04) 53%,transparent 66%);transform:translate3d(calc((var(--entry,0) - .5)*24vw),0,0) rotate(-7deg);mix-blend-mode:screen;opacity:.8}
+.dark{position:relative;background:radial-gradient(ellipse at 14% 18%,rgba(96,82,61,.13),transparent 34%),radial-gradient(ellipse at 88% 54%,rgba(95,95,83,.1),transparent 38%);}
+.about{background:linear-gradient(180deg,rgba(23,23,20,.25),rgba(23,23,20,0) 70%)}
+.resume{position:relative}.resume::before{content:"";position:absolute;inset:-8% -12%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 30%,rgba(126,118,101,.13),transparent 52%)}
+.pres-link{color:var(--text);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;opacity:.82;transition:opacity .25s,color .25s}
+.pres-link:hover{opacity:1;color:var(--accent)}
+.cost-ranking{margin-top:clamp(48px,7vw,92px);border-top:1px solid var(--line);padding-top:24px}
+.cost-ranking header{position:static;height:auto;padding:0;color:var(--text);mix-blend-mode:normal;display:flex;gap:20px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.cost-ranking header p{color:var(--sub);font-size:14px;max-width:38em}
+.cost-list{list-style:none;padding:0;counter-reset:cost;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,5vw,72px)}
+.cost-list li{counter-increment:cost;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.cost-list li::before{content:counter(cost,decimal-leading-zero);font:500 13px var(--display);color:var(--sub)}
+.cost-list b{font:500 20px var(--display);letter-spacing:-.03em}
+.cost-list small{grid-column:2/4;color:var(--sub);font-size:13px;line-height:1.45}
+.cost-reading{margin-top:22px;padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px}
+.cost-reading h4{font-size:15px;font-weight:500;color:var(--sub);margin-bottom:6px}
+.cost-reading p{font-size:14px;line-height:1.6}
+@media(max-width:860px){.cost-list{grid-template-columns:1fr}.cost-reading{grid-template-columns:1fr}.dusk{height:60vh}}
+@media(prefers-reduced-motion:reduce){.dusk::before,.dusk::after{transform:none!important;filter:none}}
+</style>
 </head>
 <body>
 <a data-analytics-click="nav:logo" class="mono-logo" href="#top" aria-label="MoNO · 처음으로"><img src="assets/mono_white.png" alt="MoNO 로고"></a>
