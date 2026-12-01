@@ -556,6 +556,21 @@ const evalPart = `
       <ul class="bars">${e.rows.map(([name, v, text], k) => `<li${k === e.pick ? ' class="pick"' : ''}><span>${esc(name)}</span><i style="--w:${(v / e.max).toFixed(3)};--k:${k}"></i><b>${esc(text)}</b></li>`).join('')}</ul>
       <div class="result"><strong>${esc(e.big)}</strong><p class="label">${esc(e.label)}</p><p class="limit"><b>한계</b>${esc(e.limit)}</p></div>
     </div>`).join('')}
+    <div class="cost-ranking rv">
+      <header><h3>Cost, highest to lowest</h3><p>All figures are estimates from different task scopes. Compare performance only within the same 221 image batch.</p></header>
+      <ol class="cost-list">
+        <li><span>MONO · cumulative (Nov 20–30)</span><b>$40.60</b><small>Tests included; data cleanup is 54% of spend. Review analysis is 0.3%.</small></li>
+        <li><span>MONO · latest magazine run</span><b>$0.43</b><small>9 candidates · 5 published trends · 396 seconds; estimate.</small></li>
+        <li><span>MONO · Sol · 221 image batch</span><b>$0.42</b><small>Category 96% · color 88% · 9.5 sec per call; estimate.</small></li>
+        <li><span>MONO · first magazine run</span><b>$0.17</b><small>8 candidates · 2 published trends · 192 seconds; estimate.</small></li>
+        <li><span>MONO · product selection · one run</span><b>$0.055</b><small>97 products · 45 seconds; fit rate not measured.</small></li>
+        <li><span>MONO · Luna · 221 image batch</span><b>$0.05</b><small>Category 92% · color 87% · 15.7 sec per call; estimate.</small></li>
+      </ol>
+      <div class="cost-reading">
+        <div><h4>Same batch · Luna vs. Sol</h4><p>Sol costs 8.4× more. It improves category accuracy by 4 percentage points and color accuracy by 1 point, while each call is 6.2 seconds faster. Choose Sol only when the speed or category gain matters.</p></div>
+        <div><h4>How to read this</h4><p>The $0.43 and $0.17 runs produced different amounts of work, so they do not prove a cost or quality regression. Dollar figures are estimates; provider invoices have not been reconciled.</p></div>
+      </div>
+    </div>
   </div>
 </section>`;
 const dusk = '<div class="dusk" id="dusk" aria-hidden="true"></div>';
@@ -680,9 +695,10 @@ fitDark(); new ResizeObserver(fitDark).observe(document.body); addEventListener(
     document.getElementById('pdetail').textContent = p.detail;
     document.getElementById('pwhy').textContent = p.why;
     document.getElementById('pshort').textContent = p.short + (!p.link && p.status ? ` · ${p.status}` : '');
-    document.getElementById('plink').innerHTML = p.link
+    const presentation = p.id === 'mono' ? 'assets/presentations/mono/index.html' : `assets/presentations/project-deck.html?project=${encodeURIComponent(p.id)}`;
+    document.getElementById('plink').innerHTML = `<a class="pres-link" data-analytics-click="presentation:${esc(p.id)}" href="${presentation}" target="_blank" rel="noopener">Presentation ↗</a>` + (p.link
       ? `<a data-analytics-click="service:${esc(p.id)}" href="${esc(p.link.url)}" target="_blank" rel="noopener" title="${esc(p.link.label)}" aria-label="${esc(p.title)} ${esc(p.link.label)}">${ico('out')}</a>`
-      : `<span class="off" title="${esc(p.status || '')}" aria-label="${esc(p.status || '')}">${ico('out')}</span>`;
+      : `<span class="off" title="${esc(p.status || '')}" aria-label="${esc(p.status || '')}">${ico('out')}</span>`);
     vbtn.hidden = !p.video;
     info.classList.remove('sw');
   };
