@@ -665,7 +665,8 @@ const darkEl = document.querySelector('.dark'), darkBg = document.getElementById
     const top = about.getBoundingClientRect().top;
     const contactTop = contact.getBoundingClientRect().top;
     const dark = preference.matches ? +(top < vh * .85) : smooth((vh * 1.05 - top) / (vh * .55));
-    const scene = preference.matches ? +(contactTop < vh * .75) : smooth((vh - contactTop) / (vh * .85));
+    const contactRange = Math.min(vh * .85, contact.offsetHeight + document.querySelector('.dark footer').offsetHeight);
+    const scene = preference.matches ? +(contactTop < vh * .75) : smooth((vh - contactTop) / contactRange);
     darkBg.style.opacity = dark.toFixed(4);
     layer.style.opacity = scene.toFixed(4);
     layer.style.transform = preference.matches ? 'none' : `translate3d(0,${((1-scene)*32).toFixed(2)}px,0) scale(${(1.045-scene*.045).toFixed(4)})`;
