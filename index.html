@@ -817,7 +817,8 @@ fitDark(); new ResizeObserver(fitDark).observe(document.body); addEventListener(
 
   addEventListener('pointermove', e => { const b = hb.getBoundingClientRect(); hb.style.setProperty('--lx', Math.min(100, Math.max(0, (e.clientX - b.left) / b.width * 100)).toFixed(1) + '%'); }, {passive: true});
   const duskEl = document.getElementById('dusk');
-  const upd = () => { const r = duskEl.getBoundingClientRect(), k = (54 - r.top) / r.height;   // 메뉴가 번짐 구간의 어디쯤인지 (0 시작 ~ 1 끝)
+  const entryMotion = () => { const r = duskEl.getBoundingClientRect(); const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); duskEl.style.setProperty('--entry', t.toFixed(3)); };
+  const upd = () => { entryMotion(); const r = duskEl.getBoundingClientRect(), k = (54 - r.top) / r.height;   // 메뉴가 번짐 구간의 어디쯤인지 (0 시작 ~ 1 끝)
     document.body.classList.toggle('navdark', k > .3); document.body.classList.toggle('navmid', k > .3 && k < .85); };
   addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd(); }
 
