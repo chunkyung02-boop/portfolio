@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f1eb"><title>Project Presentation</title>
+<style>
+:root{color-scheme:light;--ink:#171715;--muted:#686861;--paper:#f3f1eb;--line:rgba(23,23,21,.2);--accent:#6554a4;--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:Arial,"Pretendard",sans-serif}body{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:22px clamp(18px,4vw,56px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:13px}header{padding-bottom:14px;border-bottom:1px solid var(--line)}footer{padding-top:14px;color:var(--muted)}a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+main{width:min(1480px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:clamp(30px,6vw,96px);padding:clamp(32px,7vh,90px) 0}.visual{position:relative;aspect-ratio:16/10;background:#e7e4dd;overflow:hidden}.visual img,.visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.visual img{object-fit:cover}.visual:after{content:"";position:absolute;inset:0;border:1px solid rgba(23,23,21,.12);pointer-events:none}
+.copy{min-width:0}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--muted)}h1{font-size:clamp(42px,7vw,100px);line-height:.94;letter-spacing:-.075em;font-weight:500;margin:22px 0}h2{font-size:clamp(23px,3vw,42px);line-height:1.1;letter-spacing:-.045em;font-weight:500;margin:0 0 22px}.body{font-size:clamp(15px,1.3vw,18px);line-height:1.75;color:#33332f;white-space:pre-line}.sub{margin-top:20px;color:var(--muted);font-size:14px;line-height:1.65}.kicker{font-size:14px;color:var(--accent);margin-bottom:10px}.slide{display:none;animation:enter .65s var(--ease) both}.slide.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.controls{display:flex;align-items:center;gap:14px}.controls button{border:0;background:none;color:inherit;font:inherit;font-size:22px;cursor:pointer;padding:6px}.progress{height:2px;background:var(--line);flex:1;max-width:240px}.progress i{display:block;height:100%;width:0;background:var(--ink);transition:width .35s var(--ease)}.count{font-variant-numeric:tabular-nums;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}.metric{border-top:1px solid var(--line);padding-top:12px}.metric b{display:block;font-size:clamp(28px,4vw,54px);font-weight:500;letter-spacing:-.06em}.metric span{display:block;color:var(--muted);font-size:13px;margin-top:5px}.note{border-left:2px solid var(--accent);padding:8px 0 8px 14px;margin-top:24px;font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:760px){body{padding:16px 20px}main{grid-template-columns:1fr;gap:26px;padding:32px 0}.visual{aspect-ratio:4/3}.copy{order:-1}h1{font-size:clamp(48px,13vw,76px);margin:12px 0}.metrics{gap:14px}.body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><a href="../../#index">KYUNGMIN JEON / PROJECTS</a><span id="project-count">PROJECT PRESENTATION</span></header>
+<main><div class="visual" id="visual" aria-label="Project media"></div><div class="copy" id="copy"></div></main>
+<footer><span class="controls"><button id="prev" aria-label="Previous slide">←</button><span class="count" id="count"></span><span class="progress"><i id="bar"></i></span><button id="next" aria-label="Next slide">→</button></span><span>Use ← → or swipe to navigate</span></footer>
+<script src="../../content.js"></script>
+<script>
+const params=new URLSearchParams(location.search),id=params.get('project')||'mono',P=window.PORTFOLIO;
+const project=P.projects.find(x=>x.id===id)||P.projects[0],evaluation=P.evals.find(x=>x.title.toLowerCase().includes(project.id));
+const root='../../',media=project.video||project.image,visual=document.getElementById('visual');
+if(project.video){const v=document.createElement('video');v.src=root+project.video;v.poster=root+(project.poster||project.image||'');v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.controls=true;visual.append(v)}else{const img=document.createElement('img');img.src=root+project.image;img.alt=project.title+' project preview';visual.append(img)}
+const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slides=[
+{label:'01 / PROJECT',title:project.title,body:project.short,sub:'AI product design · Project overview'},
+{label:'02 / PROBLEM',title:'Why it started',body:project.why,sub:project.detail},
+{label:'03 / APPROACH',title:'Designed to work end to end',body:project.detail,sub:'Built around a clear user task, with the output visible in the product.'},
+{label:'04 / EVALUATION',title:'Evidence and limits',body:evaluation?evaluation.label:'No comparable cost or performance measure has been recorded for this project yet.',sub:evaluation?evaluation.limit:'Project media and demo link are provided for review; no benchmark is inferred.'}
+];
+if(evaluation){slides[3].metrics=evaluation.rows.slice(0,2).map(([label,value,text])=>({label,value:text||value}));slides[3].note=evaluation.limit}
+const copy=document.getElementById('copy');copy.innerHTML=slides.map((s,i)=>`<section class="slide${i===0?' active':''}" aria-hidden="${i!==0}"><p class="eyebrow">${safe(s.label)}</p>${i===0?`<h1>${safe(s.title)}</h1>`:`<h2>${safe(s.title)}</h2>`}<p class="body">${safe(s.body)}</p><p class="sub">${safe(s.sub)}</p>${s.metrics?`<div class="metrics">${s.metrics.map(m=>`<div class="metric"><b>${safe(m.value)}</b><span>${safe(m.label)}</span></div>`).join('')}</div>`:''}${s.note?`<p class="note">${safe(s.note)}</p>`:''}</section>`).join('');
+const pages=[...copy.querySelectorAll('.slide')],count=document.getElementById('count'),bar=document.getElementById('bar');let current=0;
+function show(n){current=(n+pages.length)%pages.length;pages.forEach((p,i)=>{p.classList.toggle('active',i===current);p.setAttribute('aria-hidden',String(i!==current))});count.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');bar.style.width=((current+1)/pages.length*100)+'%'}
+document.getElementById('project-count').textContent=project.title.toUpperCase()+' / PRESENTATION';document.title=project.title+' · Project Presentation';document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','PageUp','PageDown',' '].includes(e.key)){e.preventDefault();show(current+(['ArrowLeft','PageUp'].includes(e.key)?-1:1))}});
+let sx=0;visual.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});visual.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>55)show(current+(d<0?1:-1))},{passive:true});show(0);
+</script>
+</body>
+</html>
