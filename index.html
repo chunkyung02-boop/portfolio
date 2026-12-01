@@ -299,6 +299,7 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 .hero .foot .hero-cta{display:inline-flex;align-items:center;gap:8px;padding:6px 0;color:#1f1f22;font:500 15px var(--display);text-decoration:none;transition:color .25s,gap .25s}
 .hero .foot .hero-cta:hover{color:var(--accent);gap:12px}
 .hero .foot .hero-cta span{font-size:1.15em}
+@media(max-width:860px){.hero .foot .cta{grid-column:1;justify-self:end}}
 
 /* 위쪽 메뉴: 떠 있는 리퀴드 글래스 알약
    - 크롬 계열: 뒤 화면을 가장자리에서 두꺼운 유리처럼 휘게 굴절(SVG 변위 필터) + 색 채널마다 조금씩 다르게 휘어 무지개 테두리
@@ -621,7 +622,7 @@ fitDark(); new ResizeObserver(fitDark).observe(document.body); addEventListener(
     dep.style.opacity = (1 - fade * .82).toFixed(3);
     document.documentElement.style.setProperty('--mx', tx.toFixed(3)); document.documentElement.style.setProperty('--my', ty.toFixed(3));
     far.style.transform = `translate3d(${(tx * -10).toFixed(1)}px,${(-y * .035 + ty * -6).toFixed(1)}px,0) scale(1.02)`;
-    if (near) if (near) near.style.transform = `translate3d(${(tx * -28).toFixed(1)}px,${(-y * .11 + ty * -14).toFixed(1)}px,0) scale(1.05)`;
+    if (near) near.style.transform = `translate3d(${(tx * -28).toFixed(1)}px,${(-y * .11 + ty * -14).toFixed(1)}px,0) scale(1.05)`;
     if (Math.abs(mx - tx) > .002 || Math.abs(my - ty) > .002) raf = requestAnimationFrame(draw);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
