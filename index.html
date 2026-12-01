@@ -298,7 +298,6 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 .hero .foot .cta{position:relative;z-index:2;grid-column:2}
 .hero .foot .hero-cta{display:inline-flex;align-items:center;gap:8px;padding:6px 0;color:#1f1f22;font:500 15px var(--display);text-decoration:none;transition:color .25s,gap .25s}
 .hero .foot .hero-cta:hover{color:var(--accent);gap:12px}
-.hero .foot .hero-cta span{font-size:1.15em}
 @media(max-width:860px){.hero .foot .cta{grid-column:1;justify-self:end}}
 
 /* 위쪽 메뉴: 떠 있는 리퀴드 글래스 알약
@@ -484,7 +483,7 @@ const hero = `
     <h1 class="lines" aria-label="${esc(D.name)}">${D.heroLines.map((l, i) => `<span class="ln l${i + 1}" data-dir="${i % 2 ? 1 : -1}"><span style="--from:${i % 2 ? '18vw' : '-18vw'}">${esc(l)}</span></span>`).join('')}</h1>
     <div class="foot">
       <div class="intro" id="heroIntro"><div class="role">${esc(D.nameKo)} · ${esc(D.role)}</div><p>${esc(D.intro)}</p></div>
-      <div class="cta"><a class="hero-cta" href="#index">View Projects <span aria-hidden="true">&#8599;</span></a></div>
+      <div class="cta"><a class="hero-cta" href="#index">View Projects</a></div>
     </div>
   </div>
 </section>`;
