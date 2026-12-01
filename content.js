@@ -18,8 +18,8 @@ window.PORTFOLIO = {
     "assets/ribbon/nolda-8.5.jpg", "assets/ribbon/mono-10.8.jpg", "assets/ribbon/kucanto-17.jpg", "assets/ribbon/meongmul-1.5.jpg"
   ],
 
-  /* 프로젝트: 소개 + 고른 이유 + 배포 링크 + 홍보 영상. 자세한 과정은 PDF에서
-     - detail: 소개 / why: 고른 이유 (두세 줄을 넘기지 않기)
+  /* 프로젝트: 소개 + 문제 정의 + 배포 링크 + 홍보 영상. 자세한 과정은 PDF에서
+     - detail: 소개 / why: 문제 정의 (두세 줄을 넘기지 않기)
      - dark: 영상이 어두운 구간 [[시작초, 끝초]] (그동안 영상 위 아이콘이 흰색)
      - fill: 영상 왼쪽 빈 곳을 한 가지 색으로 채울 때만
      - shift: 영상을 오른쪽 끝에서 안쪽으로 당기는 정도 (영상 폭 대비)
@@ -56,7 +56,12 @@ window.PORTFOLIO = {
       detail: "브라우저에서 바로 들어가는 3D 해변입니다. 파도 소리를 들으며 걷고, 다른 방문자와 같은 바다에서 쉬어 갑니다.",
       why: "도심 밖으로 잠깐 나가는 기분을, 설치 없이 브라우저에서 바로 느낄 수 있게 하려 했습니다.",
       video: "assets/video/meongmul-wide3.mp4", poster: "assets/video/meongmul-wide3-poster.jpg", wide: true, image: "assets/video/meongmul-poster.jpg",
-      link: { label: "서비스 열기", url: "https://teum-beach.pages.dev" } }
+      link: { label: "서비스 열기", url: "https://teum-beach.pages.dev" } },
+    { id: "design-editor", title: "Design Editor", color: "#63564B",
+      short: "AI로 만든 문서를 직접 다듬는 디자인 편집기",
+      detail: "PDF·HTML·PPTX·마크다운을 불러와 텍스트와 이미지를 캔버스에서 편집합니다. 개인 프로젝트.",
+      why: "AI가 만든 결과물의 글자나 배치를 조금 바꾸려 해도 프롬프트를 다시 써야 하는 번거로움에서 시작했습니다.",
+      image: "assets/work/editor.webp", fill: "#fff", status: "로컬 편집기 · 개발 중" }
   ],
 
   /* 모델 검증 기록: 숫자는 portfolio.pdf와 각 프로젝트 평가 기록에 있는 것만 씁니다.
@@ -82,9 +87,9 @@ window.PORTFOLIO = {
   about: {
     statement: "모델은 엔지니어의 기준으로 숫자로 검증하고, 사용자의 막힘은 기획자의 눈으로 봅니다.",
     points: [
-      { term: "보는 눈", desc: "CG 합성 2년. 한 프레임 안에서 빛, 색, 경계가 어긋난 곳을 찾아 맞췄습니다. Rookie Awards 2026 Visual Effects 부문 Rank A." },
-      { term: "만드는 방식", desc: "모델을 같은 시험지로 비교해 고르고, 실사용 테스트로 확인합니다. 화면과 발표 자료는 AI와 함께 만듭니다." },
-      { term: "향하는 곳", desc: "고객이 고르는 순간을 돕는 AI 경험을 설계하려 합니다." }
+      { term: "Design Perspective", desc: "CG 합성 2년. 한 프레임 안에서 빛, 색, 경계가 어긋난 곳을 찾아 맞췄습니다. Rookie Awards 2026 Visual Effects 부문 Rank A." },
+      { term: "How I Build", desc: "모델을 같은 시험지로 비교해 고르고, 실사용 테스트로 확인합니다. 화면과 발표 자료는 AI와 함께 만듭니다." },
+      { term: "Where I’m Headed", desc: "고객이 고르는 순간을 돕는 AI 경험을 설계하려 합니다." }
     ]
   },
   career: [
