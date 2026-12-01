@@ -17,7 +17,7 @@
    1  .ribbon    첫 화면을 가로지르는 작업물 리본 (CSS 3D)
    2  내용        글자와 프로젝트
    3  header     내비게이션 (밝은 구간, 어두운 구간 모두에서 보이도록 반전 합성)
-   구간: 밝은 구간(첫 화면, 프로젝트, 시각 작업) → 블라인드 전환 1회 → 어두운 구간(소개와 이력, 연락)
+   구간: 밝은 구간(첫 화면, 프로젝트, 시각 작업) → 배경 → 어두운 구간(소개와 이력, 연락)
    규칙: 모서리 = 버튼과 태그는 알약형, 이미지는 6px / 강조색 1개(--accent)
    ========================================================= */
 :root{
@@ -128,12 +128,6 @@ figcaption{color:var(--sub);font-size:14px;margin-top:10px}
 .nogl .cell .ph img{opacity:1}
 .cell .ct{display:block;margin-top:12px;font-size:15px;font-weight:500;letter-spacing:-.01em}
 .cell .cs{display:block;color:var(--sub);font-size:14px}
-/* ---------- 밝은 구간에서 어두운 구간으로: 경계 없이 천천히 어두워진다 (곡선 모양으로 번져 시작과 끝이 안 보이게) ---------- */
-.dusk{height:80vh;margin-top:-140px;margin-bottom:-1px;pointer-events:none;background:linear-gradient(180deg,
-  rgba(15,15,15,0) 0%,rgba(15,15,15,.008) 8%,rgba(15,15,15,.032) 16%,rgba(15,15,15,.084) 24%,rgba(15,15,15,.163) 32%,rgba(15,15,15,.275) 40%,
-  rgba(15,15,15,.425) 48%,rgba(15,15,15,.575) 56%,rgba(15,15,15,.725) 64%,rgba(15,15,15,.837) 72%,rgba(15,15,15,.916) 80%,rgba(15,15,15,.968) 88%,
-  rgba(15,15,15,.992) 94%,#0F0F0F 100%)}
-
 /* ---------- 소개와 이력 (어두운 구간) ---------- */
 .about{overflow:hidden}
 .about .wrap{position:relative;z-index:1}
@@ -443,21 +437,19 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 
 </style>
 <style>
-/* Project-to-About transition: layered light trails resolve into a textured, warm dark field. */
-.darkbg{
-  background-color:#171714;
-  background-image:linear-gradient(180deg,rgba(18,18,17,.91),rgba(21,21,19,.94)),url('assets/bg/white-fabric.webp');
-  background-size:cover,cover;background-position:center,center 38%;
-}
-.dusk{position:relative;isolation:isolate;overflow:hidden;background:
-  radial-gradient(ellipse 80% 42% at 50% 0%,rgba(242,239,230,.28),transparent 70%),
-  linear-gradient(180deg,rgba(15,15,15,0) 0%,rgba(15,15,15,.12) 18%,rgba(15,15,15,.48) 52%,#171714 100%)}
-.dusk::before,.dusk::after{content:"";position:absolute;z-index:-1;inset:-28% -12%;pointer-events:none;will-change:transform,opacity}
-.dusk::before{background:radial-gradient(ellipse at 34% 40%,rgba(229,219,196,.48),transparent 44%),radial-gradient(ellipse at 68% 56%,rgba(183,174,155,.34),transparent 42%);filter:blur(36px);transform:translate3d(calc(var(--entry,0)*-5vw),calc(var(--entry,0)*8vh),0) scale(calc(1 + var(--entry,0)*.18));opacity:calc(1 - var(--entry,0)*.22)}
-.dusk::after{inset:-15% -30%;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.24) 47%,rgba(255,255,255,.04) 53%,transparent 66%);transform:translate3d(calc((var(--entry,0) - .5)*24vw),0,0) rotate(-7deg);mix-blend-mode:screen;opacity:.8}
-.dark{position:relative;background:radial-gradient(ellipse at 14% 18%,rgba(96,82,61,.13),transparent 34%),radial-gradient(ellipse at 88% 54%,rgba(95,95,83,.1),transparent 38%);}
-.about{background:linear-gradient(180deg,rgba(23,23,20,.25),rgba(23,23,20,0) 70%)}
-.resume{position:relative}.resume::before{content:"";position:absolute;inset:-8% -12%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 30%,rgba(126,118,101,.13),transparent 52%)}
+/* One viewport-wide surface; scroll changes its layers, never a section edge. */
+.darkbg{position:fixed;inset:0;height:100%;pointer-events:none;opacity:0;
+  background:#171714 url('assets/bg/white-fabric.webp') center/cover;
+  background-blend-mode:multiply;will-change:opacity;overflow:hidden}
+.motion-contact{position:absolute;inset:-4%;opacity:0;will-change:transform,opacity}
+.motion-contact img{width:100%;height:100%;object-fit:cover;opacity:.54}
+.dusk{display:none}
+.dark,.about,.resume{background:none}
+.resume::before{content:none}
+.contact .cbg{display:none}
+.contact{overflow:visible}
+.contact .wrap{transform:translate3d(0,var(--contact-rise,0px),0)}
+@media(prefers-reduced-motion:reduce){.contact .wrap{transform:none}}
 .pres-link{color:var(--text);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;opacity:.82;transition:opacity .25s,color .25s}
 .ctrl a.pres-link{display:flex;align-items:center;justify-content:center;width:auto;min-width:max-content;height:44px;padding:0 10px}
 .pres-link:hover{opacity:1;color:var(--accent)}
@@ -472,7 +464,7 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 .cost-reading{margin-top:22px;padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px}
 .cost-reading h4{font-size:15px;font-weight:500;color:var(--sub);margin-bottom:6px}
 .cost-reading p{font-size:14px;line-height:1.6}
-@media(max-width:860px){.cost-list{grid-template-columns:1fr}.cost-reading{grid-template-columns:1fr}.dusk{height:60vh}}
+@media(max-width:860px){.cost-list{grid-template-columns:1fr}.cost-reading{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.dusk::before,.dusk::after{transform:none!important;filter:none}}
 </style>
 </head>
@@ -653,10 +645,47 @@ const secIo = new IntersectionObserver(es => es.forEach(e => {
 }), {rootMargin: '-45% 0px -45% 0px'});
 document.querySelectorAll('section').forEach(s => secIo.observe(s));
 
-/* 어두운 바탕은 캔버스보다 아래층에 따로 깔아, 구가 글자 뒤 어두운 바탕 위에 보이게 한다 */
+/* Scroll-linked backdrop dissolve. Native scrolling and anchor positions stay intact. */
 const darkEl = document.querySelector('.dark'), darkBg = document.getElementById('darkbg');
-function fitDark() { const r = darkEl.getBoundingClientRect(); darkBg.style.top = (r.top + scrollY) + 'px'; darkBg.style.height = r.height + 'px'; }
-fitDark(); new ResizeObserver(fitDark).observe(document.body); addEventListener('load', fitDark);
+{
+  const about = document.getElementById('about');
+  const contact = document.getElementById('contact');
+  const evaluation = document.getElementById('evaluation');
+  const outgoing = evaluation?.querySelector('.wrap');
+  const layer = document.createElement('div');
+  layer.className = 'motion-contact';
+  const image = document.querySelector('.contact .cbg img').cloneNode();
+  image.loading = 'eager'; layer.appendChild(image); darkBg.appendChild(layer);
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const smooth = value => { const t = Math.max(0, Math.min(1, value)); return t*t*(3-2*t); };
+  let pending = 0;
+  function drawSurface() {
+    pending = 0;
+    const vh = innerHeight;
+    const top = about.getBoundingClientRect().top;
+    const contactTop = contact.getBoundingClientRect().top;
+    const dark = preference.matches ? +(top < vh * .85) : smooth((vh * 1.05 - top) / (vh * .55));
+    const scene = preference.matches ? +(contactTop < vh * .75) : smooth((vh - contactTop) / (vh * .85));
+    darkBg.style.opacity = dark.toFixed(4);
+    layer.style.opacity = scene.toFixed(4);
+    layer.style.transform = preference.matches ? 'none' : `translate3d(0,${((1-scene)*32).toFixed(2)}px,0) scale(${(1.045-scene*.045).toFixed(4)})`;
+    contact.style.setProperty('--contact-rise', preference.matches ? '0px' : ((1-scene)*36).toFixed(2)+'px');
+    if (outgoing) {
+      outgoing.style.opacity = preference.matches ? '1' : (1-dark*.96).toFixed(4);
+      outgoing.style.transform = preference.matches ? 'none' : `translate3d(0,${(-dark*24).toFixed(2)}px,0)`;
+    }
+    document.body.classList.toggle('navdark', dark > .55);
+    document.body.classList.toggle('navmid', dark > .3 && dark < .85);
+  }
+  const requestSurface = () => { if (!pending) pending = requestAnimationFrame(drawSurface); };
+  addEventListener('scroll', requestSurface, {passive:true});
+  addEventListener('resize', requestSurface);
+  addEventListener('pageshow', requestSurface);
+  preference.addEventListener('change', requestSurface);
+  new ResizeObserver(requestSurface).observe(document.getElementById('top'));
+  document.fonts.ready.then(requestSurface);
+  drawSurface();
+}
 
 /* 배경 원근감: 스크롤하면 먼 층은 조금, 가까운 층은 더 많이 올라가고, 마우스를 따라 두 층이 다르게 밀린다 */
 { const dep = document.getElementById('depth'), far = dep.querySelector('.far'), near = dep.querySelector('.near');
@@ -817,11 +846,7 @@ fitDark(); new ResizeObserver(fitDark).observe(document.body); addEventListener(
   if (navigator.userAgentData) { drawMap(); hb.classList.add('lg'); addEventListener('resize', drawMap); }   // 크롬 계열만 굴절 지원
 
   addEventListener('pointermove', e => { const b = hb.getBoundingClientRect(); hb.style.setProperty('--lx', Math.min(100, Math.max(0, (e.clientX - b.left) / b.width * 100)).toFixed(1) + '%'); }, {passive: true});
-  const duskEl = document.getElementById('dusk');
-  const entryMotion = () => { const r = duskEl.getBoundingClientRect(); const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); duskEl.style.setProperty('--entry', t.toFixed(3)); };
-  const upd = () => { entryMotion(); const r = duskEl.getBoundingClientRect(), k = (54 - r.top) / r.height;   // 메뉴가 번짐 구간의 어디쯤인지 (0 시작 ~ 1 끝)
-    document.body.classList.toggle('navdark', k > .3); document.body.classList.toggle('navmid', k > .3 && k < .85); };
-  addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd(); }
+}
 
 /* 이메일 복사 */
 document.getElementById('copy').addEventListener('click', () => {
