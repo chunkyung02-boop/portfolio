@@ -449,6 +449,10 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 .contact .cbg{display:none}
 .contact{overflow:visible}
 .contact .wrap{transform:translate3d(0,var(--contact-rise,0px),0)}
+@media(max-width:860px){
+  .evrow,.ab-me{grid-template-columns:minmax(0,1fr)}
+  .bars li{grid-template-columns:minmax(90px,1fr) minmax(0,1fr) 70px}
+}
 @media(prefers-reduced-motion:reduce){.contact .wrap{transform:none}}
 .pres-link{color:var(--text);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;opacity:.82;transition:opacity .25s,color .25s}
 .ctrl a.pres-link{display:flex;align-items:center;justify-content:center;width:auto;min-width:max-content;height:44px;padding:0 10px}
