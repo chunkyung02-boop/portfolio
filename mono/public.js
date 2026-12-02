@@ -1,3 +1,6 @@
+(() => {const style=document.createElement('style');style.textContent='[data-public-generator]{display:none!important}';document.head.append(style);
+ const hide=()=>{for(const b of document.querySelectorAll('button'))if(/^(?:매거진 생성|새 기획전 만들기|기획전 만들기|자동 제작 시작|제작 시작|다시 제작|전체 다시 만들기)$/.test(b.innerText.replace(/\s+/g,' ').trim()))b.dataset.publicGenerator='true';};
+ new MutationObserver(hide).observe(document.body,{childList:true,subtree:true});hide();})();
 // 공개 체험판 표시(위 오른쪽 링크)와 의견 요청 알림
 (() => {
  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdMM5AMmLo887z35du4X2_xp1FId2mJ-vAGFZ8-FmhJ4u62pA/viewform?usp=pp_url&entry.113500373=MONO+-+%ED%8C%A8%EC%85%98+MD+%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C';

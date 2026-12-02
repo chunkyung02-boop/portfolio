@@ -1,7 +1,8 @@
-// 기획전 목록: 썸네일 타일 2열, 우클릭(또는 ⋯) 메뉴.
+// 기획전 목록: 썸네일 타일, 누르면 확인·승인 화면. 우클릭(또는 ⋯) 메뉴.
 (() => {
  const { el, api, go } = MONO;
- const FILTERS = [['all', '전체'], ['making', '제작 중'], ['draft', '초안'], ['approved', '승인'], ['deleted', '삭제한 항목']];
+ const FILTERS = [['all', '전체'], ['making', '제작 중'], ['draft', '확인 대기'], ['approved', '승인 완료'], ['deleted', '삭제한 항목']];
+ const LABEL = {초안: '확인 대기', 승인: '승인 완료'};
  const state = {query: '', filter: 'all', brand: '', sort: 'new'};
  const making = row => ['대기', '제작 중', '실패'].includes(row.status);
  const picture = (row, kind) => 'data/img/campaign-' + row.id + '-' + kind + '.webp';
@@ -51,7 +52,6 @@
   const search = el('input', 'cb-search');
   search.type = 'search'; search.placeholder = '기획전을 검색해보세요'; search.value = state.query;
   search.setAttribute('aria-label', '기획전 검색');
-  const tabs = el('div', 'cb-tabs'); tabs.append(el('span', '', '전체'));
   const filters = el('div', 'cb-filters');
   const brand = el('select'); brand.setAttribute('aria-label', '브랜드');
   const bar = el('div', 'cb-bar');
@@ -63,7 +63,7 @@
   sort.value = state.sort;
   bar.append(count, sort);
   const grid = el('div', 'cb-grid');
-  board.append(search, tabs, filters, bar, grid);
+  board.append(filters, search, bar, grid);
   root.append(board);
   let rows = [], seen = '';
 
@@ -78,8 +78,8 @@
    if (row.deleted) return [['복원', () => change(row, 'restore', {}, '복원했습니다.')]];
    const list = [];
    if (row.version) {
-    list.push(['열기', () => { location.href = page(row); }],
-     ['새 탭에서 열기', () => window.open(page(row), '_blank', 'noopener')]);
+    list.push(['고객 화면 보기', () => { location.href = page(row); }],
+     ['새 탭에서 보기', () => window.open(page(row), '_blank', 'noopener')]);
     if (row.current && row.status !== '승인') list.push(['수정 작업대', () => go('campaign-workspace', row.report_id, {proposal: row.proposal})]);
     list.push(null);
    }
@@ -112,19 +112,20 @@
    } else shot.append(el('span', 'cb-wait', row.status === '실패' ? '제작 실패' : row.status === '대기' ? '제작 대기' : '제작 중'));
    const badges = el('span', 'cb-badges');
    if (row.pinned) badges.append(el('em', '', '고정'));
-   if (making(row) && row.has_image) badges.append(el('em', '', row.status));
-   if (Date.now() - new Date(row.created_at).getTime() < 3 * 86400000) badges.append(el('em', '', 'NEW'));
    shot.append(badges);
    const brands = row.brands.length ? row.brands[0] + (row.brands.length > 1 ? ' 외 ' + (row.brands.length - 1) + '개' : '') : '';
    const body = el('span', 'cb-text');
    body.append(el('span', 'cb-kind', row.demo ? '연습용 기획전' : '기획전'), el('strong', '', row.title),
     el('span', 'cb-sub', row.subtitle || row.theme), el('span', 'cb-brand', brands),
-    el('span', 'cb-date', row.created_at.slice(0, 10).replaceAll('-', '.') + ' 제작 · ' + row.status));
+    el('span', 'cb-date', row.created_at.slice(0, 10).replaceAll('-', '.') + ' 제작'));
+   shot.append(el('span', 'cb-state', LABEL[row.status] || row.status));
    if (row.error) body.append(el('span', 'cb-error', row.error));
    open.append(shot, body);
    open.onclick = () => {
-    if (row.version && !row.deleted) location.href = page(row);
-    else MONO.toast(row.deleted ? '복원한 뒤 열 수 있습니다.' : row.error || '제작이 끝나면 열 수 있습니다.');
+    if (row.deleted) MONO.toast('복원한 뒤 열 수 있습니다.');
+    else if (row.current) go('studio', row.report_id, {proposal: row.proposal});  // 확인·승인(제작 중이면 진행 화면)
+    else if (row.version) location.href = page(row);  // 인계가 바뀌기 전의 옛 기획전은 보기만
+    else MONO.toast(row.error || '열 수 있는 화면이 없습니다.');
    };
    const more = el('button', 'cb-more', '⋯'); more.type = 'button';
    more.setAttribute('aria-label', row.title + ' 메뉴'); more.setAttribute('aria-haspopup', 'menu');
@@ -160,7 +161,7 @@
    shown.sort((a, b) => b.pinned - a.pinned);
    count.textContent = '총 ' + shown.length + '개';
    grid.replaceChildren(...shown.map(tile));
-   if (!shown.length) grid.append(el('p', 'cb-empty', rows.length ? '조건에 맞는 기획전이 없습니다.' : '매거진에서 트렌드를 승인하면 기획전이 제작됩니다.'));
+   if (!shown.length) grid.append(el('p', 'cb-empty', rows.length ? '조건에 맞는 기획전이 없습니다.' : '"새 기획전 만들기"로 첫 기획전을 만들어 보세요.'));
   }
 
   function take(data) {

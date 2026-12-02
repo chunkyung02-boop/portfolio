@@ -24,9 +24,19 @@ figure { margin: 0; }
 .chapter h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
 .chapter p { max-width: 620px; margin: 0; font-size: 14px; line-height: 1.75; color: var(--sub); }
 .chapter-image { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; margin-top: 20px; }
+.group > .chapter-image { grid-column: 1 / -1; margin: 0 0 28px; }
 .products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 10px; }
+.group.duo .products { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; gap: 20px; }
+.group.single .products { grid-template-columns: minmax(0, 420px); }
 .group.feature .products { grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); }
 .group.editorial { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 3.2fr); gap: 24px; }
+/* 설명 옆 상품이 두 개 이하면 4칸 중 한두 칸만 차지해 비어 보이므로 사진을 크게 */
+@media (min-width: 781px) { .group.editorial .products:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 420px)); } }
+/* 4칸 격자에서 마지막 줄에 한 개만 남는 개수는 칸 수를 바꾼다 */
+@media (min-width: 781px) {
+ .group.grid .products:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+ .group.grid .products:has(> :nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .product { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .photo { display: grid; place-items: center; aspect-ratio: 4 / 5; margin-bottom: 10px; overflow: hidden; background: var(--tile); }
 .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
@@ -39,10 +49,27 @@ figure { margin: 0; }
 .styling h2 { margin: 0 0 16px; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -.03em; }
 .styling h4 { margin: 22px 0 4px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; }
 .styling p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--sub); }
+.looks { max-width: max(640px, calc((100vh - 100px) * 4 / 3 + 56px)); margin-inline: auto; padding: 56px 0; scroll-margin-top: 72px; } /* 전신 사진이 한 화면에 들어오는 너비 */
+.looks h2 { margin: 0 0 24px; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -.03em; }
+.look-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); align-items: start; }
+.look { min-width: 0; }
+.look-photo { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--tile); }
+.look h4 { margin: 18px 0 6px; font-size: 18px; }
+.look p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--sub); }
+.look h5 { margin: 22px 0 0; padding-bottom: 8px; border-bottom: 1px solid currentColor; font-size: 13px; }
+.look-items { margin: 0; padding: 0; list-style: none; }
+.look-items li { border-bottom: 1px solid var(--line); }
+.look-items a, .look-items li > div { display: flex; gap: 14px; align-items: center; padding: 12px 0; }
+.look-items a:hover strong, .look-items a:focus-visible strong { text-decoration: underline; }
+.look-thumb { flex: 0 0 64px; width: 64px; aspect-ratio: 4 / 5; object-fit: cover; background: var(--tile); }
+.look-text { display: grid; gap: 2px; min-width: 0; }
+.look-text strong { font-weight: 400; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.look-text .price { font-weight: 700; font-size: 13px; }
 .note { margin-top: 48px; font-size: 12px; line-height: 1.7; color: #7a7e82; }
 .asset { padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
 .asset a { display: inline-block; margin: 12px 16px 0 0; text-decoration: underline; }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 32px var(--gutter); border-top: 1px solid var(--line); font-size: 12px; color: var(--sub); }
+.embed .top, .embed .foot, .embed .asset { display: none; }
 [hidden] { display: none !important; }
 @media (max-width: 780px) {
  .top { gap: 16px; }
@@ -54,6 +81,9 @@ figure { margin: 0; }
  .split, .styling, .group.editorial { grid-template-columns: minmax(0, 1fr); }
  .split { gap: 16px; padding-top: 36px; }
  .group.editorial { display: block; }
+ .look-row { grid-template-columns: minmax(0, 1fr); gap: 48px; }
  .products, .group.feature .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .group.duo .products { gap: 10px; }
+ .group.single .products { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .photo img { transition: none; } }

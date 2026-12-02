@@ -323,81 +323,14 @@
    generate.type = 'button';
    const edit = el('button', '', '편집');
    edit.type = 'button';
-   const approve = el('button', '', current.approved_at ? '상품·조건 추가 승인' : '기획전용 승인');
+   const approve = el('button', '', '기획전 만들기');
    approve.type = 'button';
    approve.disabled = offline || !current.report.trends.some(trend => trend.sourcing);
-   const studio = el('a', '', '기획전 초안 열기');
+   const studio = el('a', '', '기획전 목록');
    studio.hidden = !current.approved_at;
-   if (current.approval_id) studio.href = '#/studio/' + current.approval_id;
-   approve.onclick = () => {
-    const dialog = el('dialog', 'cra-dialog');
-    const form = el('form', 'cra-form');
-    const theme = el('select');
-    current.report.trends.filter(trend => trend.sourcing).forEach(trend => {
-     theme.append(el('option', '', trend.name));
-    });
-    const field = (name, input) => {
-     const label = el('label', '', name);
-     label.append(input);
-     input.required = true;
-     return label;
-    };
-    const target = el('input'), conditions = el('textarea'), guide = el('textarea');
-    const products = el('div', 'cra-form');
-    const add = el('button', 'btn', '상품 추가');
-    add.type = 'button';
-    add.onclick = () => {
-     if (products.children.length >= 15) return;
-     const row = el('fieldset', 'cra-products');
-     for (const [name, label, type] of [
-      ['title', '상품명', 'text'], ['url', '상품 링크', 'url'],
-      ['list_price', '정상가(원)', 'number'], ['sale_price', '판매가(원)', 'number'],
-      ['cost', '원가(원)', 'number'], ['stock', '재고(개)', 'number'],
-     ]) {
-      const input = el('input');
-      input.name = name; input.type = type;
-      if (type === 'number') { input.min = 0; input.max = 1000000000; input.step = 1; }
-      row.append(field(label, input));
-     }
-     const remove = el('button', 'btn', '상품 삭제');
-     remove.type = 'button';
-     remove.onclick = () => row.remove();
-     row.append(remove);
-     products.append(row);
-    };
-    add.onclick();
-    const cancel = el('button', 'btn', '닫기');
-    cancel.type = 'button'; cancel.onclick = () => dialog.close();
-    const submit = el('button', 'btn dark', '상품·조건 확정 및 승인');
-    const message = el('p', 'rp-error');
-    message.setAttribute('role', 'status');
-    form.append(el('h2', '', '기획전 인계'), field('트렌드', theme), field('대상 고객', target),
-     field('협력사 조건', conditions), field('브랜드 가이드·금지 문구', guide), products, add, message, submit, cancel);
-    form.onsubmit = async event => {
-     event.preventDefault();
-     submit.disabled = true;
-     message.textContent = '';
-     try {
-      const rows = [...products.children].map(row => Object.fromEntries([...row.querySelectorAll('input')]
-       .map(input => [input.name, input.type === 'number' ? input.valueAsNumber : input.value])));
-      const saved = await api('/api/magazine', {action: 'approve', edition: current.edition, revision: current.revision,
-       theme: theme.value, target: target.value, conditions: conditions.value, guide: guide.value, products: rows});
-      approve.textContent = '상품·조건 추가 승인';
-      studio.hidden = false;
-      dialog.close();
-      MONO.toast(saved.campaign_error ? '승인했습니다. 기획전 제작을 시작하지 못했습니다: ' + saved.campaign_error
-       : '승인했습니다. 기획전 제작을 시작했습니다. 기획전 초안에서 확인할 수 있습니다.');
-     } catch (error) {
-      message.textContent = error.message;
-     } finally {
-      submit.disabled = false;
-     }
-    };
-    dialog.append(form);
-    dialog.addEventListener('close', () => dialog.remove(), {once: true});
-    document.body.append(dialog);
-    dialog.showModal();
-   };
+   studio.href = '#/studio';
+   // 상품 고르기부터는 기획전 화면 한 곳에서 한다
+   approve.onclick = () => MONO.go('studio', 'new', {edition: current.edition});
    const status = el('p', 'mg-status');
    status.setAttribute('role', 'status');
    const progressRow = el('div', 'mg-progress');
@@ -513,7 +446,7 @@
    adjust.addEventListener('click', async () => {
     try { await MONO.openG3Adjustments(); } catch (error) { status.textContent = error.message; }
    });
-   controls.append(studio, print);
+   controls.append(edit, studio, adjust, print);
    toolbar.append(navigation, controls, status, progressRow);
    if (report.context_missing) toolbar.append(el('p', 'mg-status', '이번 호는 배경 조사에 실패해 시장 동향·발생 배경·브랜드 사례·전망이 빠졌어요. 다시 생성하면 채워져요.'));
    const layout = el('div', 'mg-layout');  // 생성 목록은 매거진(.mg) 밖 왼쪽 기둥. 인쇄본에도 안 들어간다

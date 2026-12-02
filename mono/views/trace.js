@@ -2,7 +2,7 @@
 (() => {
  const { el, api, n } = MONO;
  const NAMES = { ok: '정상', warn: '주의', bad: '실패', run: '진행 중', wait: '대기', skip: '실행 안 함' };
- const KINDS = ['매거진', '수집', '정제·특징', '수집 에이전트', '전체'];
+ const KINDS = ['매거진', '기획전', '수집', '정제·특징', '수집 에이전트', '전체'];
  const seconds = v => v == null ? '' : v >= 60 ? Math.floor(v / 60) + '분 ' + Math.round(v % 60) + '초' : Math.round(v * 10) / 10 + '초';
  const money = v => v == null ? '' : '$' + (v >= 0.1 ? v.toFixed(3) : v.toFixed(4));
  const stamp = v => v ? v.slice(5, 16).replace('T', ' ') : '시각 없음';
@@ -125,7 +125,7 @@
   const before = []; let sum = 0;
   for (const s of run.stages) { before.push(sum); sum += s.sec || 0; }
   const total = timed ? Math.max(...run.stages.map(s => (s.start || 0) + (s.sec || 0))) : sum;
-  if (run.kind === '매거진' && run.stages.some(s => s.items.length)) box.append(el('h3', 'dv-sub', '흐름도'), flow(run), el('h3', 'dv-sub', '단계별 시간'));
+  if (['매거진', '기획전'].includes(run.kind) && run.stages.some(s => s.items.length)) box.append(el('h3', 'dv-sub', '흐름도'), flow(run), el('h3', 'dv-sub', '단계별 시간'));
   box.append(el('p', 'dv-note', '위에서 아래 순서로 실행돼요. 막대는 언제 시작해 얼마나 걸렸는지, 줄을 누르면 세부 기록이 펼쳐져요.'));
   run.stages.forEach((s, i) => box.append(stageRow(run, s, i, { timed, before, total })));
   return box;
@@ -137,9 +137,14 @@
    const root = el('div', 'ax-dashboard dv'); box.replaceChildren(root);
    let data;
    try { data = await api('/api/dev/runs'); } catch (error) { root.append(el('p', 'rp-error', error.message)); return; }
-   const asked = data.runs.find(r => r.id === ctx?.params?.run);
+   // 기획전 화면에서 넘어오면 그 기획전의 가장 새 실행을 연다
+   const asked = data.runs.find(r => r.id === ctx?.params?.run) || (ctx?.params?.campaign && data.runs.find(r => r.campaign === ctx.params.campaign));
    if (asked) { view.id = asked.id; view.kind = asked.kind; view.picked = true; }
-   else view.picked = false;
+   else {
+    view.picked = false;
+    const live = data.runs.find(r => r.status === 'run' && ['매거진', '기획전'].includes(r.kind));
+    if (live) view.kind = live.kind;
+   }
    let signature = '';
    function draw() {
     const scroll = root.querySelector('.ax-run-list')?.scrollTop || 0;
@@ -148,7 +153,7 @@
     now.append(el('b', '', '지금 하는 일'));
     if (!data.now.length) now.append(el('span', '', '돌고 있는 작업이 없어요.'));
     for (const item of data.now) {
-     const line = el(item.run ? 'button' : 'span', 'dv-live'); if (item.run) { line.type = 'button'; line.onclick = () => { view.kind = '매거진'; view.id = item.run; view.picked = false; draw(); }; }
+     const line = el(item.run ? 'button' : 'span', 'dv-live'); if (item.run) { line.type = 'button'; line.onclick = () => { view.kind = item.kind || '매거진'; view.id = item.run; view.picked = false; draw(); }; }
      line.append(status('run'), el('span', '', item.name + ' · ' + item.where)); now.append(line);
     }
     root.append(now);
