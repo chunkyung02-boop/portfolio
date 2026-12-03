@@ -1,6 +1,12 @@
 // Keep the existing GitHub Pages URL; use the actual live UI when reachable.
 (async () => {
  let frame,config,started=false,checking=false;
+ function updateAnalyticsScreen(){
+  const screen=location.hash.match(/^#\/([a-z0-9_-]+)(?:[/?]|$)/i)?.[1]||'home';
+  document.body.dataset.analyticsScreen=screen;
+  window.siteAnalytics?.screen(screen);
+ }
+ updateAnalyticsScreen();
  async function getConfig() {
   const result=await fetch('live.json?t='+Date.now(),{cache:'no-store'});
   if(!result.ok)throw Error('config');
@@ -34,7 +40,11 @@
  addEventListener('message',event=>{
   if(event.source!==frame?.contentWindow||event.origin!==config?.origin)return;
   if(event.data?.type==='mono-live-ready')frame.dataset.ready='true';
-  if(event.data?.type==='mono-live-route'&&typeof event.data.hash==='string'&&event.data.hash.startsWith('#/'))history.replaceState(null,'',event.data.hash);
+  if(event.data?.type==='mono-live-route'&&typeof event.data.hash==='string'&&event.data.hash.startsWith('#/')){
+   history.replaceState(null,'',event.data.hash);
+   updateAnalyticsScreen();
+  }
+  if(event.data?.type==='mono-live-analytics-click')window.siteAnalytics?.click?.(event.data.key);
  });
  await connect();
 })();
