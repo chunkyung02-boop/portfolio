@@ -235,6 +235,8 @@
  }
  async function render() {
   const ctx = parse(); const token = ++renderToken;
+  document.body.dataset.analyticsScreen = ctx.section;
+  window.siteAnalytics?.screen(ctx.section);
   const key = views.dev && views.dev.owns.includes(ctx.section) ? 'dev' : ctx.section;
   const v = views[key];
   markRail(ctx.section);
