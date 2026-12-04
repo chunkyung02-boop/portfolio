@@ -61,7 +61,7 @@ window.PORTFOLIO = {
       short: "AI로 만든 문서를 직접 다듬는 디자인 편집기",
       detail: "PDF·HTML·PPTX·마크다운을 불러와 텍스트와 이미지를 캔버스에서 편집합니다. 개인 프로젝트.",
       why: "AI가 만든 결과물의 글자나 배치를 조금 바꾸려 해도 프롬프트를 다시 써야 하는 번거로움에서 시작했습니다.",
-      image: "assets/work/editor.webp", fill: "#fff", status: "로컬 편집기 · 개발 중" }
+      image: "assets/work/editor.webp", fill: "#fff", status: "공개 웹 체험판", link: { label: "디자인 에디터 열기", url: "https://chunkyung02-boop.github.io/portfolio/design-editor/" } }
   ],
 
   /* 모델 검증 기록: 숫자는 portfolio.pdf와 각 프로젝트 평가 기록에 있는 것만 씁니다.
