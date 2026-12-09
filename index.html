@@ -609,7 +609,14 @@ html,body{background:#FFFFFF}
 .stages li{position:relative;border-top:2px solid var(--text);padding:12px 16px 0 0;font-size:14px;line-height:1.55}
 .stages li:not(:last-child)::after{content:"→";position:absolute;right:6px;top:-13px;background:#fff;padding:0 2px;color:var(--text)}
 .stages b{display:block;margin-bottom:4px}
-.concl{font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.5;word-break:keep-all}
+.flow{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px;row-gap:14px}
+.flow+.flow{margin-top:18px}
+.flow li{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:10px;align-content:start}
+.flow svg{width:22px;height:22px;grid-row:1/3;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.flow span{font-size:12px;color:var(--sub)}
+.flow b{font-size:clamp(15px,1.4vw,18px);font-weight:600;line-height:1.45;word-break:keep-all}
+.flow li+li::before{content:"→";position:absolute;left:-26px;top:10px;color:var(--sub)}
+.cmain>.flow:last-of-type{margin-bottom:24px}
 .pjr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 24px;font-size:14.5px}
 .pjr dt{font-size:12.5px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
 .pjr dd{margin:0}
@@ -663,7 +670,8 @@ html,body{background:#FFFFFF}
  .crail button{flex:none;padding:10px 14px 10px 0;margin:0;border-left:0;border-bottom:2px solid transparent}
  .crail button span{display:none}
  .crail button[aria-selected="true"]{border-bottom-color:var(--accent)}
- .pjr,.cshots.two,.cshots.three{grid-template-columns:1fr}
+ .flow,.cshots.two,.cshots.three{grid-template-columns:1fr}
+ .flow li+li::before{content:none}
  .cshots.four,.cshots.five{grid-template-columns:repeat(2,minmax(0,1fr))}
  .stages{grid-template-columns:1fr}
  .stages li{border-top:0;border-left:2px solid var(--text);padding:0 0 14px 14px}
@@ -692,8 +700,8 @@ html,body{background:#FFFFFF}
 <canvas id="glFront" aria-hidden="true"></canvas>
 <main id="top"></main>
 
-<script src="content.js?v=19"></script>
-<script src="cases.js?v=3"></script>
+<script src="content.js?v=20"></script>
+<script src="cases.js?v=4"></script>
 <script>
 /* =========================================================
    1. 내용 그리기 (content.js → 화면)
@@ -792,7 +800,7 @@ const darkPart = `
   </section>
   <section class="aisec" id="ai">
     <div class="wrap">
-      <div class="ahead rv"><h2>AI Usage</h2><p>기획·개발·디자인 모두 Claude Code와 Codex로. 내 PC 기록에서 자동 집계.</p></div>
+      <div class="ahead rv"><h2>AI Usage</h2><p>기획·개발·디자인 · Claude Code + Codex · 내 PC 기록 집계</p></div>
       <div class="dash rv">
         <div class="dtop"><h3>Claude Code · Codex 합산 사용량</h3><p class="live off" id="live"><i></i><span>불러오는 중</span></p></div>
         <div class="kpis">
@@ -805,10 +813,10 @@ const darkPart = `
         </div>
         <table class="apps"><thead><tr><th>도구</th><th>토큰</th><th>출력</th><th>요청</th><th>세션</th><th>기록 시작</th></tr></thead><tbody id="cApps"></tbody></table>
         <p class="dsrc" id="cache"></p>
-        <div class="panel ctx" id="ctx"><h4>캐시로 다시 읽은 내용 <small>Claude Code · 추정</small></h4>
-          <div class="panels3"><div><h5>대화에 남아 반복해 읽힌 것</h5><div id="cSources"></div></div>
-          <div><h5>캐시가 커진 이유</h5><div id="cWhy"></div></div>
-          <div><h5>해결 방안</h5><p><b>적용</b> 자동 압축 기준 20만 토큰 설정 (2026.12.09)</p><p>적용 전 긴 대화 비중 <b>81%</b> · 효과는 측정 전</p><p>함께 할 것: 작업이 바뀌면 새 대화(/clear) · 안 쓰는 플러그인·도구 끄기 · 스크린샷은 작게, 긴 파일은 필요한 부분만 읽기</p></div></div>
+        <div class="panel ctx" id="ctx"><h4>캐시 재사용 구성 <small>Claude Code · 글자 수 환산</small></h4>
+          <div class="panels3"><div><h5>반복해 읽은 항목</h5><div id="cSources"></div></div>
+          <div><h5>캐시 증가 원인</h5><div id="cWhy"></div></div>
+          <div><h5>해결 방안</h5><p><b>적용</b> 자동 압축 20만 토큰 (2026.12.09)</p><p>적용 전 긴 대화 <b>81%</b> · 효과 측정 전</p><p>작업 전환 시 /clear · 미사용 도구 끄기 · 스크린샷 축소</p></div></div>
         </div>
         <div class="panel"><h4>일별 토큰 <small>최근 30일 · Claude + Codex</small></h4><div class="chart" id="cTokens"></div></div>
         <div class="panel"><h4>일별 요청 <small>최근 30일</small></h4><div class="chart" id="cDaily"></div></div>
@@ -1158,10 +1166,10 @@ function draw(){if(!U)return;
   document.querySelectorAll('.kpis [data-k]').forEach(el=>{const k=el.dataset.k,v=U.totals[k];el.textContent=k==='active_days'?fmt(v)+'일':k.includes('tokens')?big(v):fmt(v)});
   const days=U.daily.map(r=>{const p=r[0].split('-');return [r[0],r[1],`${+p[1]}/${+p[2]}`,`${+p[1]}월 ${+p[2]}일`]});
   document.getElementById('cApps').innerHTML=U.apps.map(a=>`<tr><td>${a.name==='Claude'?'Claude Code':a.name}</td><td>${big(a.tokens)}</td><td>${big(a.output)}</td><td>${fmt(a.prompts)}</td><td>${fmt(a.sessions)}</td><td>${(a.since||'').replaceAll('-','.')}</td></tr>`).join('');
-  document.getElementById('cache').textContent=`누적 토큰의 ${Math.round(U.totals.cached_tokens/U.totals.tokens*100)}%는 캐시 재사용(같은 내용을 다시 읽은 몫). 남아 있는 기록 기준.`;
+  document.getElementById('cache').textContent=`캐시 재사용(같은 내용 다시 읽기) ${Math.round(U.totals.cached_tokens/U.totals.tokens*100)}% · 남은 기록 기준`;
   const X=U.context;document.getElementById('ctx').hidden=!X;
   if(X){hbars(document.getElementById('cSources'),X.sources,true);
-    document.getElementById('cWhy').innerHTML=`<p>20만 토큰 넘는 긴 대화에서 <b>${X.big_pct}%</b></p><p>매번 따라붙는 지시문·도구 목록이 <b>${X.fixed_pct}%</b></p><p>대화 시작 크기 <b>${big(X.base_median)}</b> 토큰(중간값)</p>`}
+    document.getElementById('cWhy').innerHTML=`<p>20만 토큰 초과 대화 <b>${X.big_pct}%</b></p><p>고정 지시문·도구 목록 <b>${X.fixed_pct}%</b></p><p>시작 크기 <b>${big(X.base_median)}</b> 토큰(중간값)</p>`}
   const tk=U.daily.map((r,i)=>[r[0],r[3],days[i][2],days[i][3]]);
   bars(document.getElementById('cTokens'),tk,{label:'최근 30일 일별 토큰',every:innerWidth<860?7:3,hi:tk.length-1,f:big,u:' 토큰'});
   bars(document.getElementById('cDaily'),days,{label:'최근 30일 일별 요청 수',every:innerWidth<860?7:3,hi:days.length-1});
