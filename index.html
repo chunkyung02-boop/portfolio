@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kyungmin Jeon Portfolio</title>
-<meta name="description" content="AI 모델을 검증하고 서비스로 완성하는 AI Engineer · Product Engineer 전경민의 포트폴리오">
+<title>전경민 · AI-Native Product Engineer</title>
+<meta name="description" content="문제를 찾고, AI 에이전트로 풀고, 결과물의 비주얼까지 만드는 AI 네이티브 프로덕트 엔지니어 전경민">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chunkyung02-boop.github.io/portfolio/">
+<meta property="og:title" content="전경민 · AI-Native Product Engineer">
+<meta property="og:description" content="AI 에이전트 자동화 · 공개 서비스 3개 70명 사용 · 매거진 비용 −76%">
+<meta property="og:image" content="https://chunkyung02-boop.github.io/portfolio/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FCFCFB">
 <link rel="icon" href="assets/mono_tile.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -390,17 +398,9 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 .car.busy .pinfo h4{color:#0F0F0F}
 .car.night .pinfo{color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.5)}
 /* ---------- 모델 검증 기록: 가는 선으로 나눈 세 줄 (비교 막대 · 결과 · 한계) ---------- */
-.evl .wrap{max-width:1380px}
-.evl{padding-top:clamp(96px,12vh,128px);padding-bottom:clamp(160px,20vh,200px)}
-.evl h2{margin-bottom:clamp(20px,3vh,32px)}
-.evrow{--c:var(--accent);display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.7fr) minmax(260px,1.15fr);gap:clamp(32px,4vw,72px);padding:clamp(24px,3.6vh,36px) 0;border-top:1px solid var(--line)}
-.evrow h3{font-weight:800;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.03em}
-.evrow .task{margin-top:6px;font-weight:600;font-size:clamp(15px,.86vw,16.5px);line-height:1.5}
-.evrow .cond{margin-top:4px;color:var(--sub);font-weight:500;font-size:clamp(13px,.74vw,14px);line-height:1.6}
 .bars{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .bars li{display:grid;grid-template-columns:144px minmax(0,1fr) 88px;gap:14px;align-items:center;font-size:clamp(13px,.76vw,14.5px);font-weight:500;line-height:1.3;color:var(--sub)}
 .bars i{display:block;height:8px;border-radius:99px;background:#B9B9C0;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease) calc(var(--k) * 110ms + 250ms)}
-.evrow.in .bars i{transform:scaleX(var(--w))}
 .bars b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .bars li.pick{color:var(--text);font-weight:800}
 .bars li.pick i{background:var(--c)}
@@ -450,7 +450,7 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 .contact{overflow:visible}
 .contact .wrap{transform:translate3d(0,var(--contact-rise,0px),0)}
 @media(max-width:860px){
-  .evrow,.ab-me{grid-template-columns:minmax(0,1fr)}
+  .ab-me{grid-template-columns:minmax(0,1fr)}
   .bars li{grid-template-columns:minmax(90px,1fr) minmax(0,1fr) 70px}
 }
 @media(prefers-reduced-motion:reduce){.contact .wrap{transform:none}}
@@ -471,6 +471,207 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 @media(max-width:860px){.cost-list{grid-template-columns:1fr}.cost-reading{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.dusk::before,.dusk::after{transform:none!important;filter:none}}
 </style>
+
+<style>
+/* ===== 흰 배경 테마 (2026-12-09): 배경 이미지·어두운 구간을 걷어 내고 흰색 하나로 ===== */
+html,body{background:#FFFFFF}
+.depth,.darkbg,.motion-contact,.contact .cbg{display:none!important}
+.dark{--bg:#FFFFFF;--text:#0F0F0F;--sub:#5E5E66;--line:rgba(15,15,15,.12);color:var(--text)}
+.navdark .hbar,.navmid .hbar{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 34px -16px rgba(30,25,60,.38),0 1px 2px rgba(30,25,60,.08)}
+.navdark .hbar::after{opacity:.8}
+.navdark .extnav a{color:var(--accent)}
+.ph2{background:#F2F2F4}
+.copy:hover,.contact .gh:hover{color:var(--accent);border-color:var(--accent)}
+.hero .foot .role,.hero .foot p,.cell .cs,.cell .mt{text-shadow:none}
+
+@media(max-width:1240px) and (min-width:861px){header nav{gap:16px}header nav a{font-size:14px}.extnav{gap:14px}.extnav a{font-size:13.5px}header .brand{white-space:nowrap}}
+@media(max-width:1100px) and (min-width:861px){header nav a:not(.keep){display:none}}
+
+/* 첫 화면 증거 숫자 */
+.hero .foot .intro{max-width:min(46em,calc(100vw - 2*var(--pad)))}
+.hero .foot .intro p{max-width:31em}
+.hero .proof{display:flex;flex-wrap:wrap;gap:14px 34px;margin:22px 0 0}
+.hero .proof dt{font:500 clamp(22px,2.2vw,30px)/1.1 var(--display);letter-spacing:-.03em;color:var(--accent)}
+.hero .proof dd{margin:2px 0 0;font-size:13px;color:var(--sub)}
+/* MONO 운영 기록 · 사용자 의견 */
+.mcase,.voc{margin-top:clamp(56px,8vw,110px);padding-top:24px;border-top:1px solid var(--line)}
+.mcase h3,.voc h3{margin-bottom:4px}
+.msub{color:var(--sub);font-size:14.5px;margin-bottom:24px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.mdelta{border-top:1px solid var(--text)}
+.mdelta div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.mdelta span{color:var(--sub);font-size:14.5px}
+.mdelta b{font:500 clamp(18px,1.7vw,23px) var(--display);letter-spacing:-.02em;text-align:right;white-space:nowrap}
+.mdelta em{grid-column:1/3;font-style:normal;font-size:13px;color:var(--accent)}
+.mgrid figure img,.mshots img{border:1px solid var(--line);border-radius:6px}
+.mshots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(24px,3vw,40px)}
+.mshots img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+.voc table{width:100%;border-collapse:collapse;font-size:15px}
+.voc th{text-align:left;font-weight:500;font-size:13.5px;color:var(--sub);padding:0 12px 10px 0;border-bottom:1px solid var(--text)}
+.voc td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line)}
+.voc td.st{white-space:nowrap;font-weight:500;color:var(--accent)}
+@media(max-width:860px){.mgrid,.mshots{grid-template-columns:1fr}.hero .proof{gap:10px 22px}}
+/* ===== AI 활용 ===== */
+.aisec .ahead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.aisec .ahead p{color:var(--sub);font-size:15.5px}
+.dtop{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--text)}
+.dtop h3{font-size:17px}
+.live{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px;margin:0}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.live.off i{background:#B8B8C0}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.kpis div{padding:22px 16px 22px 0}
+.kpis div+div{padding-left:20px;border-left:1px solid var(--line)}
+.kpis b{display:block;font:400 clamp(26px,2.8vw,40px)/1.1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13.5px;color:var(--sub)}
+.panel{padding:26px 0;border-bottom:1px solid var(--line)}
+.panel h4{font-size:15px;font-weight:500;margin:0 0 16px;display:flex;justify-content:space-between}
+.panel h4 small{font-weight:400;color:var(--sub);font-size:13px}
+.panels3{display:grid;grid-template-columns:repeat(3,1fr)}
+.panels3 .panel{padding-right:28px}
+.panels3 .panel+.panel{padding-left:28px;border-left:1px solid var(--line)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart .ax{font-size:11px;fill:var(--sub)}
+.chart rect.m{fill:var(--accent)}
+.chart rect.m.today{fill:#3E1FA8}
+.chart rect.hit{fill:transparent}
+.chart line.g{stroke:var(--line)}
+.hb{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:10px;font-size:13px;padding:5px 0}
+.hb span{color:var(--sub)}
+.hb i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--accent);width:var(--w)}
+.hb b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.tt{position:absolute;pointer-events:none;background:#0F0F0F;color:#fff;font-size:12px;padding:5px 8px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .1s;z-index:5}
+.dsrc{font-size:13px;color:var(--sub);margin-top:14px}
+.alog{margin-top:clamp(56px,7vw,96px)}
+.alog h3{margin-bottom:6px}
+.alog > p{color:var(--sub);font-size:15px;margin-bottom:20px}
+.alog table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55}
+.alog th{text-align:left;font-weight:500;font-size:13.5px;color:var(--sub);padding:0 16px 10px 0;border-bottom:1px solid var(--text)}
+.alog td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.alog td:first-child b{display:block;font-weight:600}
+.alog td:first-child span{font-size:13px;color:var(--sub)}
+.alog q{quotes:"“" "”"}
+.alog .auto{color:var(--accent)}
+.alog .res{font:500 18px var(--display);letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:860px){
+  .kpis{grid-template-columns:repeat(3,1fr)}.kpis div{padding:14px 0!important;border-left:none!important}.kpis b{font-size:26px}
+  .panels3{grid-template-columns:1fr}.panels3 .panel{padding:22px 0!important;border-left:none!important}
+  .alog thead{display:none}.alog tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+  .alog td{display:block;border:none;padding:3px 0}
+  .alog td[data-h]::before{content:attr(data-h) " · ";color:var(--sub);font-size:13px}
+}
+
+/* 사용량 표 · 지시문 원문 */
+.kpis{grid-template-columns:repeat(6,1fr)}
+.apps{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px;font-variant-numeric:tabular-nums}
+.apps th{text-align:left;font-weight:500;font-size:13px;color:var(--sub);padding:0 10px 8px 0}
+.apps td{padding:10px 10px 10px 0;border-top:1px solid var(--line)}
+.plog{padding:26px 0;border-top:1px solid var(--line)}
+.plog .phd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.plog .phd b{font-size:17px;font-weight:600}
+.plog .phd span{font-size:13px;color:var(--sub)}
+.plog .phd strong{margin-left:auto;font:500 20px var(--display);color:var(--accent)}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:14px 0}
+.pp.one{grid-template-columns:1fr}
+.pp span{display:block;font-size:12.5px;color:var(--sub);margin-bottom:6px}
+.pp pre{margin:0;padding-left:14px;border-left:2px solid var(--line);white-space:pre-wrap;word-break:keep-all;font:14px/1.65 var(--body,inherit)}
+.pp>div:last-child pre{border-left-color:var(--accent)}
+.plog dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;font-size:14px}
+.plog dt{font-size:12.5px;color:var(--sub)}
+.plog dd{margin:2px 0 0}
+.psrc{margin:10px 0 0;font-size:12px;color:var(--sub)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.pp,.plog dl{grid-template-columns:1fr}.apps th:nth-child(n+5),.apps td:nth-child(n+5){display:none}}
+
+/* 사례 */
+.cases{position:relative;z-index:3;background:#fff;padding:clamp(72px,10vw,140px) var(--pad) clamp(140px,18vh,200px)}
+.clayout{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:clamp(28px,4vw,72px);align-items:start;margin-top:28px}
+.crail{position:sticky;top:96px;display:grid;border-left:1px solid var(--line)}
+.crail button{all:unset;cursor:pointer;box-sizing:border-box;padding:12px 0 12px 18px;margin-left:-1px;border-left:2px solid transparent;color:var(--sub);min-height:44px}
+.crail button b{display:block;font-weight:600;font-size:15.5px}
+.crail button span{display:block;font-size:12.5px}
+.crail button:hover{color:var(--text)}
+.crail button:focus-visible{outline:2px solid var(--accent)}
+.crail button[aria-selected="true"]{color:var(--accent);border-left-color:var(--accent)}
+.case{min-width:0;scroll-margin-top:104px}
+.ctx .panels3{gap:28px clamp(32px,4vw,64px)}
+.ctx p b{color:var(--text)}
+.chead{border-top:2px solid var(--text);padding-top:22px}
+.chead h3{font-size:clamp(28px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1}
+.cmeta{color:var(--sub);font-size:13.5px;margin-top:8px}
+.cline{font-size:clamp(19px,1.8vw,25px);font-weight:600;line-height:1.5;margin-top:14px;word-break:keep-all}
+.cstats{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin:28px 0 36px}
+.cstats dt{font:500 clamp(26px,3vw,40px)/1.1 var(--display);letter-spacing:-.03em;color:var(--accent)}
+.cstats dd{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.csec,.cmain{padding:32px 0;border-top:1px solid var(--line)}
+.csec h4,.cmain h4{font-size:15px;font-weight:600;color:var(--sub);margin-bottom:14px}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.stages li{position:relative;border-top:2px solid var(--text);padding:12px 16px 0 0;font-size:14px;line-height:1.55}
+.stages li:not(:last-child)::after{content:"→";position:absolute;right:6px;top:-13px;background:#fff;padding:0 2px;color:var(--text)}
+.stages b{display:block;margin-bottom:4px}
+.concl{font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.5;word-break:keep-all}
+.pjr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 24px;font-size:14.5px}
+.pjr dt{font-size:12.5px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.pjr dd{margin:0}
+.mbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:28px;align-items:start}
+.mev{display:grid;gap:22px;min-width:0}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.notes li{position:relative;background:#F4F1FF;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.6}
+.notes li::before{content:"";position:absolute;left:-7px;top:16px;border:7px solid transparent;border-right-color:#F4F1FF;border-left:0}
+.notes b{display:block;font-size:12px;color:var(--accent)}
+.tscroll{overflow-x:auto}
+.cases table{width:100%;border-collapse:collapse;font-size:14px;word-break:keep-all}
+.cases th{text-align:left;font-weight:500;font-size:13px;color:var(--sub);padding:0 14px 8px 0;border-bottom:1px solid var(--text)}
+.cases td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.evbox{font-size:13.5px}
+.evbox figcaption{margin:0 0 10px}
+.evbox figcaption b{color:var(--text)}
+.evbox ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.evbox li{display:grid;grid-template-columns:150px minmax(0,1fr) 84px;gap:12px;align-items:center}
+.evbox li i{height:10px;border-radius:2px;width:var(--w);background:#CFCBD8}
+.evbox li.pick i{background:var(--accent)}
+.evbox li.pick{font-weight:600}
+.evbox p{margin:12px 0 0}
+.evbox .limit{margin-top:4px;color:var(--sub);font-size:12.5px}
+.lanes{display:grid;grid-template-columns:56px repeat(var(--n),minmax(96px,1fr));gap:4px;min-width:640px;font-size:13px;line-height:1.45}
+.lanes>b{grid-column:1;align-self:center;font-size:13px}
+.lanes span{min-height:52px;padding:8px 10px;border-bottom:1px dashed var(--line)}
+.lanes span.on{border-bottom:0;border-radius:6px}
+.lanes .l0{background:var(--accent);color:#fff}
+.lanes .l1{background:#EDE8FF}
+.lanes .l2{background:#EFEFF1}
+.lanes small{display:block;font-size:11.5px;opacity:.8}
+.cshots{display:grid;gap:14px;align-items:start}
+.cshots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cshots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cshots.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cshots.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cases figure{margin:0;min-width:0}
+.cases figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.cshots.three img,.cshots.two img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+.cshots.five img,.cshots.four img{aspect-ratio:1;object-fit:cover}
+.cshots figcaption{font-size:12.5px;color:var(--sub);margin-top:6px}
+.clinks{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:24px;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+.clinks a{color:var(--accent);padding:8px 0}
+.ctx{margin-top:20px}
+.ctx h5{font-size:14px;font-weight:600;margin:0 0 8px}
+.ctx p{font-size:13px;color:var(--sub);margin:8px 0 0}
+@media(max-width:1100px){.mbody{grid-template-columns:1fr}.notes li::before{display:none}}
+@media(max-width:860px){
+ .clayout{display:flex;flex-direction:column;align-items:stretch}
+ .crail{scrollbar-width:none;order:-1;top:56px;z-index:4;background:#fff;display:flex;overflow-x:auto;border-left:0;border-bottom:1px solid var(--line);margin:0 calc(var(--pad) * -1);padding:0 var(--pad)}
+ .crail button{flex:none;padding:10px 14px 10px 0;margin:0;border-left:0;border-bottom:2px solid transparent}
+ .crail button span{display:none}
+ .crail button[aria-selected="true"]{border-bottom-color:var(--accent)}
+ .pjr,.cshots.two,.cshots.three{grid-template-columns:1fr}
+ .cshots.four,.cshots.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stages{grid-template-columns:1fr}
+ .stages li{border-top:0;border-left:2px solid var(--text);padding:0 0 14px 14px}
+ .stages li:not(:last-child)::after{display:none}
+ .evbox li{grid-template-columns:110px minmax(0,1fr) 72px}
+}
+@media(max-width:520px){header .brand{white-space:nowrap;font-size:14px}header nav{gap:11px}header nav a{font-size:13px}}
+</style>
 </head>
 <body>
 <a data-analytics-click="nav:logo" class="mono-logo" href="#top" aria-label="MoNO · 처음으로"><img src="assets/mono_white.png" alt="MoNO 로고"></a>
@@ -478,8 +679,9 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
   <a data-analytics-click="nav:home" class="brand" href="#top" id="brand"></a>
   <nav id="nav">
     <a data-analytics-click="nav:projects" href="#index" class="keep">Projects</a>
-    <a data-analytics-click="nav:evaluation" href="#eval">Evaluation</a>
+    <a data-analytics-click="nav:case" href="#case" class="keep">Case</a>
     <a data-analytics-click="nav:about" href="#about">About</a>
+    <a data-analytics-click="nav:ai" href="#ai" class="keep">AI</a>
     <a data-analytics-click="nav:contact" href="#contact" class="keep">Contact</a>
   </nav>
 </header>
@@ -490,7 +692,8 @@ footer{padding:26px var(--pad);color:var(--sub);font-size:14px;border-top:1px so
 <canvas id="glFront" aria-hidden="true"></canvas>
 <main id="top"></main>
 
-<script src="content.js?v=16"></script>
+<script src="content.js?v=19"></script>
+<script src="cases.js?v=3"></script>
 <script>
 /* =========================================================
    1. 내용 그리기 (content.js → 화면)
@@ -511,7 +714,7 @@ const hero = `
   <div class="pin">
     <h1 class="lines" aria-label="${esc(D.name)}">${D.heroLines.map((l, i) => `<span class="ln l${i + 1}" data-dir="${i % 2 ? 1 : -1}"><span style="--from:${i % 2 ? '18vw' : '-18vw'}">${esc(l)}</span></span>`).join('')}</h1>
     <div class="foot">
-      <div class="intro" id="heroIntro"><div class="role">${esc(D.nameKo)} · ${esc(D.role)}</div><p>${esc(D.intro)}</p></div>
+      <div class="intro" id="heroIntro"><div class="role">${esc(D.nameKo)} · ${esc(D.role)}</div><p>${esc(D.intro)}</p><dl class="proof">${(D.proof || []).map(([n, l]) => `<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl></div>
       <div class="cta"><a class="hero-cta" href="#index">View Projects</a></div>
     </div>
   </div>
@@ -543,33 +746,6 @@ const index = `
   </ol>
 </section>`;
 
-/* 모델 검증 기록 */
-const evalPart = `
-<section class="evl" id="eval">
-  <div class="wrap">
-    <h2 class="rv">Evaluation</h2>
-    ${D.evals.map((e, i) => `<div class="evrow rv" style="--c:${e.color};--i:${i}">
-      <div><h3>${esc(e.title)}</h3><p class="task">${esc(e.task)}</p><p class="cond">${esc(e.cond)}</p></div>
-      <ul class="bars">${e.rows.map(([name, v, text], k) => `<li${k === e.pick ? ' class="pick"' : ''}><span>${esc(name)}</span><i style="--w:${(v / e.max).toFixed(3)};--k:${k}"></i><b>${esc(text)}</b></li>`).join('')}</ul>
-      <div class="result"><strong>${esc(e.big)}</strong><p class="label">${esc(e.label)}</p><p class="limit"><b>한계</b>${esc(e.limit)}</p></div>
-    </div>`).join('')}
-    <div class="cost-ranking rv">
-      <header><h3>Cost, highest to lowest</h3><p>All figures are estimates from different task scopes. Compare performance only within the same 221 image batch.</p></header>
-      <ol class="cost-list">
-        <li><span>MONO · cumulative (Nov 20–30)</span><b>$40.60</b><small>Tests included; data cleanup is 54% of spend. Review analysis is 0.3%.</small></li>
-        <li><span>MONO · latest magazine run</span><b>$0.43</b><small>9 candidates · 5 published trends · 396 seconds; estimate.</small></li>
-        <li><span>MONO · Sol · 221 image batch</span><b>$0.42</b><small>Category 96% · color 88% · 9.5 sec per call; estimate.</small></li>
-        <li><span>MONO · first magazine run</span><b>$0.17</b><small>8 candidates · 2 published trends · 192 seconds; estimate.</small></li>
-        <li><span>MONO · product selection · one run</span><b>$0.055</b><small>97 products · 45 seconds; fit rate not measured.</small></li>
-        <li><span>MONO · Luna · 221 image batch</span><b>$0.05</b><small>Category 92% · color 87% · 15.7 sec per call; estimate.</small></li>
-      </ol>
-      <div class="cost-reading">
-        <div><h4>Same batch · Luna vs. Sol</h4><p>Sol costs 8.4× more. It improves category accuracy by 4 percentage points and color accuracy by 1 point, while each call is 6.2 seconds faster. Choose Sol only when the speed or category gain matters.</p></div>
-        <div><h4>How to read this</h4><p>The $0.43 and $0.17 runs produced different amounts of work, so they do not prove a cost or quality regression. Dollar figures are estimates; provider invoices have not been reconciled.</p></div>
-      </div>
-    </div>
-  </div>
-</section>`;
 const dusk = '<div class="dusk" id="dusk" aria-hidden="true"></div>';
 
 const C = D.contact, F = D.profile;
@@ -593,7 +769,7 @@ const darkPart = `
         </div>
         <div class="words">${[F.line, ...F.paras].map((t, i) => `<p class="${i ? 'pp' : 'line'} rv" style="--i:${i}">${esc(t)}</p>`).join('')}</div>
       </div>
-      <div class="resume">
+      <div class="resume" id="resume">
         <div class="rh rv"><h3>Resume</h3></div>
         <div class="cols">
           <div class="rv"><h4>Experience</h4>
@@ -614,6 +790,75 @@ const darkPart = `
       </div>
     </div>
   </section>
+  <section class="aisec" id="ai">
+    <div class="wrap">
+      <div class="ahead rv"><h2>AI Usage</h2><p>기획·개발·디자인 모두 Claude Code와 Codex로. 내 PC 기록에서 자동 집계.</p></div>
+      <div class="dash rv">
+        <div class="dtop"><h3>Claude Code · Codex 합산 사용량</h3><p class="live off" id="live"><i></i><span>불러오는 중</span></p></div>
+        <div class="kpis">
+          <div><b data-k="tokens">–</b><span>누적 토큰</span></div>
+          <div><b data-k="output_tokens">–</b><span>AI가 쓴 토큰(출력)</span></div>
+          <div><b data-k="prompts">–</b><span>누적 요청</span></div>
+          <div><b data-k="last7">–</b><span>최근 7일 요청</span></div>
+          <div><b data-k="sessions">–</b><span>작업 세션</span></div>
+          <div><b data-k="active_days">–</b><span>사용한 날</span></div>
+        </div>
+        <table class="apps"><thead><tr><th>도구</th><th>토큰</th><th>출력</th><th>요청</th><th>세션</th><th>기록 시작</th></tr></thead><tbody id="cApps"></tbody></table>
+        <p class="dsrc" id="cache"></p>
+        <div class="panel ctx" id="ctx"><h4>캐시로 다시 읽은 내용 <small>Claude Code · 추정</small></h4>
+          <div class="panels3"><div><h5>대화에 남아 반복해 읽힌 것</h5><div id="cSources"></div></div>
+          <div><h5>캐시가 커진 이유</h5><div id="cWhy"></div></div>
+          <div><h5>해결 방안</h5><p><b>적용</b> 자동 압축 기준 20만 토큰 설정 (2026.12.09)</p><p>적용 전 긴 대화 비중 <b>81%</b> · 효과는 측정 전</p><p>함께 할 것: 작업이 바뀌면 새 대화(/clear) · 안 쓰는 플러그인·도구 끄기 · 스크린샷은 작게, 긴 파일은 필요한 부분만 읽기</p></div></div>
+        </div>
+        <div class="panel"><h4>일별 토큰 <small>최근 30일 · Claude + Codex</small></h4><div class="chart" id="cTokens"></div></div>
+        <div class="panel"><h4>일별 요청 <small>최근 30일</small></h4><div class="chart" id="cDaily"></div></div>
+        <div class="panels3">
+          <div class="panel"><h4>작업 종류 <small>AI 실행 기준</small></h4><div id="cTools"></div></div>
+          <div class="panel"><h4>시간대 <small>한국 시간</small></h4><div class="chart" id="cHours"></div></div>
+          <div class="panel"><h4>모델 <small>응답 비율</small></h4><div id="cModels"></div></div>
+        </div>
+        <p class="dsrc" id="dsrc">출처: 내 PC의 Claude Code 기록 자동 집계 · 프롬프트 내용은 저장 안 함</p>
+      </div>
+      <div class="alog">
+        <h3>활용 기록</h3>
+        <p>지시문 원문 → 첫 결과 → 수정 → 자동화</p>
+        <article class="plog">
+          <div class="phd"><b>재료 판정</b><span>Kucanto · 2026.10</span><strong>28 → 30장</strong></div>
+          <div class="pp"><div><span>처음</span><pre>사진 속 주인공 재료가 "{name}"인가? 병·봉지에 적힌 제품 이름도 단서로 써.</pre></div><div><span>고친 뒤</span><pre>사진에 "{name}"(또는 "{name}"을 불리거나 삶거나 데치거나 다지거나 볶아서 모양이 변한 것)이 보이는가? 병·봉지에 적힌 제품 이름도 단서로 써.</pre></div></div>
+          <dl><div><dt>첫 결과</dt><dd>삶아 모양이 바뀐 당면을 놓침</dd></div><div><dt>내가 고친 부분</dt><dd>모양이 변한 것도 같은 재료로 명시</dd></div><div><dt>자동화로 바꾼 것</dt><dd>로컬 AI 먼저, 못 찾으면 유료 AI</dd></div></dl>
+          <p class="psrc">원문 파일: vision/prompts/ingredient.py</p>
+        </article>
+        <article class="plog">
+          <div class="phd"><b>요리 대화</b><span>Kucanto · 2026.10</span><strong>14 → 15문제</strong></div>
+          <div class="pp one"><div><span>규칙 원문</span><pre>한국어로만 답한다. 한자·중국어·일본어·영어 낱말을 섞지 않는다.
+칼로리·영양 성분처럼 레시피에 없는 숫자는 지어내지 않고 '정확한 수치는 레시피에 없어요'라고 말한다.</pre></div></div>
+          <dl><div><dt>첫 결과</dt><dd>한자 섞임, 칼로리를 지어냄</dd></div><div><dt>내가 고친 부분</dt><dd>언어와 숫자 규칙 2줄 추가</dd></div><div><dt>자동화로 바꾼 것</dt><dd>고칠 때마다 같은 시험 15문제로 재채점</dd></div></dl>
+          <p class="psrc">원문 파일: was/app/prompts/question.py</p>
+        </article>
+        <article class="plog">
+          <div class="phd"><b>특징 추출</b><span>MONO · 2026.11</span><strong>100건 $0.094</strong></div>
+          <div class="pp one"><div><span>규칙 원문</span><pre>색·무늬·핏·길이·소재 같은 꾸밈말은 아이템 이름에 넣지 말고 해당 칸에 쓴다. 예: "퍼 칼라 브라운 코트" 대신 "코트"
+모든 값은 사진에서 보이는 사실만 쓴다. 짐작하지 마라. 안 보이면 null 또는 빈 배열.</pre></div></div>
+          <dl><div><dt>첫 결과</dt><dd>특징이 이름에 섞여 집계 불가</dd></div><div><dt>내가 고친 부분</dt><dd>칸 나누기와 빈 값 규칙</dd></div><div><dt>자동화로 바꾼 것</dt><dd>매일 09:30 수집 → 선별 → 저장</dd></div></dl>
+          <p class="psrc">원문 파일: 프롬프트/특징추출_착장.md (일부)</p>
+        </article>
+        <article class="plog">
+          <div class="phd"><b>트렌드 매거진</b><span>MONO · 2026.11</span><strong>$1.41 → $0.338</strong></div>
+          <div class="pp one"><div><span>규칙 원문</span><pre>문장의 숫자는 그 문장이 인용한 근거 번호(E1…)의 문장에 있는 숫자만 그대로 쓴다. 계산·반올림·새 숫자를 만들지 않는다.
+입력에 없는 사실을 만들지 않는다. 모르면 "확인되지 않았습니다"로 쓴다.</pre></div></div>
+          <dl><div><dt>첫 결과</dt><dd>숫자를 지어내고 광고가 근거에 섞임</dd></div><div><dt>내가 고친 부분</dt><dd>숫자는 코드가 집계, 문장마다 원문 대조</dd></div><div><dt>자동화로 바꾼 것</dt><dd>버튼 하나로 매거진 조립, 5.3분</dd></div></dl>
+          <p class="psrc">원문 파일: 프롬프트/리포트_공통규칙.md (일부)</p>
+        </article>
+        <article class="plog">
+          <div class="phd"><b>발표 PPT</b><span>강의 · 2026.10</span><strong>3~4일 → 2일</strong></div>
+          <div class="pp one"><div><span>규칙 원문</span><pre>카드 박스(테두리·배경·그림자로 감싼 박스)는 절대 넣지 말 것
+제목은 간단명료한 명사형으로만. 독백·대사·구어체·말장난 형식 금지</pre></div></div>
+          <dl><div><dt>첫 결과</dt><dd>카드 반복, 장마다 다른 색·글꼴</dd></div><div><dt>내가 고친 부분</dt><dd>3장 먼저 확인, 디자인 규칙 문서로 통일</dd></div><div><dt>자동화로 바꾼 것</dt><dd>제작 방법을 Claude Code 스킬로 저장</dd></div></dl>
+          <p class="psrc">원문 파일: my-design-rules 스킬 (일부)</p>
+        </article>
+      </div>
+    </div>
+  </section>
   <section class="contact" id="contact">
     <div class="cbg" aria-hidden="true"><img src="assets/bg/contact-iridescent.webp" alt="" loading="lazy"></div>
     <div class="wrap">
@@ -626,12 +871,9 @@ const darkPart = `
   <footer><span style="display:inline-flex;align-items:center;gap:10px"><img src="assets/mono_black.png" alt="" style="height:30px;width:auto">${esc(D.name)} ${esc(D.nameKo)}</span></footer>
 </div>`;
 
-document.getElementById('top').innerHTML = hero + index + evalPart + dusk + darkPart;
-{ const ex = document.createElement('div'); ex.className = 'extnav';
-  ex.innerHTML = [[D.deckUrl, 'Portfolio PDF'], [D.resumeUrl, 'Resume PDF']].map(x => `<a data-analytics-click="${x[1] === 'Portfolio PDF' ? 'pdf:portfolio' : 'pdf:resume'}" href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]} ↗</a>`).join('');
-  document.body.appendChild(ex);
-  const pad = () => { document.getElementById('nav').style.paddingRight = (ex.offsetWidth + 28) + 'px'; };
-  pad(); addEventListener('resize', pad); document.fonts && document.fonts.ready.then(pad); }
+document.getElementById('top').innerHTML = hero + index + (window.CASES || '') + dusk + darkPart;
+window.initCases?.();
+/* PDF 링크(Portfolio · Resume)는 쓰지 않음: 내용은 페이지 안에 */
 
 /* =========================================================
    2. 등장 모션 · 현재 위치 · 그리드 설명
@@ -654,8 +896,8 @@ const darkEl = document.querySelector('.dark'), darkBg = document.getElementById
 {
   const about = document.getElementById('about');
   const contact = document.getElementById('contact');
-  const evaluation = document.getElementById('eval');
-  const outgoing = evaluation?.querySelector('.wrap');
+  
+  const outgoing = null;   /* 사례는 길게 읽는 구간이라 흐려지지 않게 */
   const layer = document.createElement('div');
   layer.className = 'motion-contact';
   const image = document.querySelector('.contact .cbg img').cloneNode();
@@ -875,7 +1117,7 @@ const finale = document.getElementById('finale');
 /* 파일을 직접 열었을 때(file://)는 브라우저가 이미지 파일을 3D에 못 쓰게 막으므로, 이미지를 담은 local-data.js 를 먼저 읽는다 */
 { const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
   (location.protocol === 'file:' ? load('assets/local-data.js').catch(() => {}) : Promise.resolve())
-    .then(() => { load('scene.js?v=2').catch(() => document.documentElement.classList.add('nogl')); load('badge.js').catch(() => {}); }); }
+    .then(() => { load('scene.js?v=2').catch(() => document.documentElement.classList.add('nogl')); load("badge.js?v=2").catch(() => {}); }); }
 </script>
 <!-- Inert until HTTP(S): never load analytics from local file previews. -->
 <template id="portfolio-tracker">
@@ -889,6 +1131,51 @@ const finale = document.getElementById('finale');
   const tracker = document.createElement('script');
   for (const {name, value} of config.attributes) tracker.setAttribute(name, value);
   document.head.appendChild(tracker);
+})();
+</script>
+<script src="data/usage.js"></script>
+<script>
+/* AI 사용 현황 대시보드: data/usage.json(웹) 또는 data/usage.js(파일로 열 때)를 그림. 5분마다 다시 읽음 */
+(function(){
+const fmt=n=>n.toLocaleString('ko-KR');
+const big=n=>n>=1e8?(n/1e8).toFixed(1).replace(/\.0$/,'')+'억':n>=1e4?fmt(Math.round(n/1e4))+'만':fmt(n);
+function tip(box){let t=box.querySelector('.tt');if(!t){t=document.createElement('div');t.className='tt';box.appendChild(t)}return t}
+function bars(box,rows,o){const h=o.h||170,W=box.clientWidth||600,max=Math.max(1,...rows.map(r=>r[1])),n=rows.length,gap=W/n,bw=Math.max(3,gap*.62),ph=h-22;
+  const mag=Math.pow(10,Math.floor(Math.log10(max))),st=max>200&&max<1000?100:max>40&&max<=200?20:max<=40?5:mag/2,nice=Math.ceil(max/st)*st,F=o.f||fmt;
+  let s=`<svg viewBox="0 0 ${W} ${h}" height="${h}" role="img" aria-label="${o.label}">`;
+  [0,.5,1].forEach(f=>{const y=ph-ph*f;s+=`<line class="g" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`+(f?`<text class="ax" x="0" y="${y-4}">${F(Math.round(nice*f))}</text>`:'')});
+  rows.forEach((r,i)=>{const x=i*gap+(gap-bw)/2,bh=r[1]?Math.max(2,ph*r[1]/nice):0;
+    s+=`<rect class="m${i===o.hi?' today':''}" x="${x}" y="${ph-bh}" width="${bw}" height="${bh}" rx="2"/><rect class="hit" data-i="${i}" x="${i*gap}" y="0" width="${gap}" height="${ph}"/>`;
+    if((n-1-i)%o.every===0)s+=`<text class="ax" x="${x+bw/2}" y="${h-4}" text-anchor="middle">${r[2]}</text>`});
+  box.innerHTML=s+'</svg>';const t=tip(box);
+  box.querySelectorAll('.hit').forEach(el=>{el.addEventListener('pointerenter',()=>{const r=rows[el.dataset.i],b=el.getBBox(),sc=box.clientWidth/W;
+    t.textContent=`${r[3]} · ${F(r[1])}${o.u===undefined?'건':o.u}`;t.style.left=(b.x+b.width/2)*sc+'px';t.style.top=(ph-ph*r[1]/nice)*sc-6+'px';t.style.opacity=1});
+    el.addEventListener('pointerleave',()=>t.style.opacity=0)})}
+function hbars(box,rows,pct){const max=Math.max(...rows.map(r=>r[1])),sum=rows.reduce((a,r)=>a+r[1],0);
+  box.innerHTML=rows.map(r=>`<div class="hb"><span>${r[0]}</span><i style="--w:${(r[1]/max*100).toFixed(1)}%"></i><b>${pct?Math.round(r[1]/sum*100)+'%':fmt(r[1])}</b></div>`).join('')}
+let U=null;
+function draw(){if(!U)return;
+  document.querySelectorAll('.kpis [data-k]').forEach(el=>{const k=el.dataset.k,v=U.totals[k];el.textContent=k==='active_days'?fmt(v)+'일':k.includes('tokens')?big(v):fmt(v)});
+  const days=U.daily.map(r=>{const p=r[0].split('-');return [r[0],r[1],`${+p[1]}/${+p[2]}`,`${+p[1]}월 ${+p[2]}일`]});
+  document.getElementById('cApps').innerHTML=U.apps.map(a=>`<tr><td>${a.name==='Claude'?'Claude Code':a.name}</td><td>${big(a.tokens)}</td><td>${big(a.output)}</td><td>${fmt(a.prompts)}</td><td>${fmt(a.sessions)}</td><td>${(a.since||'').replaceAll('-','.')}</td></tr>`).join('');
+  document.getElementById('cache').textContent=`누적 토큰의 ${Math.round(U.totals.cached_tokens/U.totals.tokens*100)}%는 캐시 재사용(같은 내용을 다시 읽은 몫). 남아 있는 기록 기준.`;
+  const X=U.context;document.getElementById('ctx').hidden=!X;
+  if(X){hbars(document.getElementById('cSources'),X.sources,true);
+    document.getElementById('cWhy').innerHTML=`<p>20만 토큰 넘는 긴 대화에서 <b>${X.big_pct}%</b></p><p>매번 따라붙는 지시문·도구 목록이 <b>${X.fixed_pct}%</b></p><p>대화 시작 크기 <b>${big(X.base_median)}</b> 토큰(중간값)</p>`}
+  const tk=U.daily.map((r,i)=>[r[0],r[3],days[i][2],days[i][3]]);
+  bars(document.getElementById('cTokens'),tk,{label:'최근 30일 일별 토큰',every:innerWidth<860?7:3,hi:tk.length-1,f:big,u:' 토큰'});
+  bars(document.getElementById('cDaily'),days,{label:'최근 30일 일별 요청 수',every:innerWidth<860?7:3,hi:days.length-1});
+  bars(document.getElementById('cHours'),U.hours.map((v,h)=>[h,v,String(h),h+'시']),{h:150,label:'시간대별 요청 수',every:6,hi:-1});
+  hbars(document.getElementById('cTools'),U.tools.slice(0,6));hbars(document.getElementById('cModels'),U.models,true);
+  const up=new Date(U.updated_at),ago=Math.round((Date.now()-up)/60000),live=document.getElementById('live');
+  live.classList.toggle('off',ago>180);
+  live.querySelector('span').textContent=ago<1440?'갱신 '+(ago<1?'방금':ago<60?ago+'분 전':Math.round(ago/60)+'시간 전'):`${up.getMonth()+1}월 ${up.getDate()}일 기준`;
+  document.getElementById('dsrc').textContent=`출처: 내 PC의 Claude Code · Codex 기록 · ${U.since.replaceAll('-','.')}부터 · 프롬프트 내용은 저장 안 함`}
+async function load(){
+  if(location.protocol!=='file:'){try{const r=await fetch('data/usage.json?t='+Date.now(),{cache:'no-store'});if(r.ok){U=await r.json();return draw()}}catch(e){}}
+  U=window.USAGE||null;if(U)draw();else document.querySelector('#live span').textContent='데이터 없음'}
+load();setInterval(load,5*60*1000);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,150)});
 })();
 </script>
 </body>

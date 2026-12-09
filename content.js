@@ -5,11 +5,12 @@
 window.PORTFOLIO = {
   name: "Kyungmin Jeon",
   nameKo: "전경민",
-  role: "AI Engineer · Product Engineer",
+  role: "AI-Native Product Engineer",
   heroLines: ["Kyungmin", "Jeon"],
-  intro: "AI 모델을 검증하고, 서비스로 완성합니다. 사용자가 막히는 순간을 찾아 모델을 비교해 고르고, 직접 써 보며 고칩니다.",
-  deckUrl: "portfolio.pdf",
-  resumeUrl: "resume.pdf",
+  intro: "문제를 찾고, AI 에이전트로 풀고, 결과물의 비주얼까지 직접 만듭니다.",
+  /* 첫 화면 증거 숫자 (근거: AI활용_포트폴리오 PDF) */
+  proof: [["766건", "하루 자동 수집 · MONO"], ["−76%", "매거진 1회 비용 · MONO"], ["70명", "공개 서비스 이용자"], ["98.8%", "68종 판별 정확도"]],
+  resumeUrl: "#resume",   /* 사원증을 누르면 아래 이력 구간으로 이동 (PDF 링크는 쓰지 않음) */
 
   /* 첫 화면 리본 카드: 프로젝트 영상에서 뽑은 최신 화면 (프로젝트 대표 화면 5장 뒤에 이어 붙음) */
   gallery: [
@@ -28,9 +29,9 @@ window.PORTFOLIO = {
      - link 가 없으면 status 로 상태만 표시 */
   projects: [
     { id: "mono", title: "MONO", color: "#7B4DFF",
-      short: "매일의 패션 트렌드를 매거진으로 정리하는 AI MD",
-      detail: "SNS와 무신사 스냅의 착장 사진을 모아 자주 보이는 특징과 관심의 변화를 조사하고, 근거를 담은 트렌드 매거진으로 정리합니다. 개인 프로젝트.",
-      why: "트렌드 조사와 상품 기획이 따로 흩어져, 모은 자료가 기획으로 이어지지 않는 문제를 풀고 싶었습니다.",
+      short: "트렌드 수집부터 매거진·기획전 초안까지, AI 에이전트 자동화",
+      detail: "6개 플랫폼에서 하루 평균 766건을 자동 수집하고, 총괄 AI가 조사·작성·검수 AI를 지휘해 웹 매거진을 만듭니다. 1회 $0.338 · 5.3분. 개인 프로젝트.",
+      why: "현업 MD는 SNS·쇼핑몰을 매일 직접 찾아보고, 근거 확인과 기획전 준비에 시간을 씁니다. 이 반복을 에이전트로 옮겼습니다.",
       video: "assets/video/mono.mp4", shift: 0.03, fill: "#fff", image: "assets/video/mono-poster.jpg",
       link: { label: "MONO 체험하기", url: "https://chunkyung02-boop.github.io/portfolio/mono/" } },
     { id: "kucanto", title: "Kucanto", color: "#FF6A2B",
@@ -85,11 +86,11 @@ window.PORTFOLIO = {
   ],
 
   about: {
-    statement: "모델은 엔지니어의 기준으로 숫자로 검증하고, 사용자의 막힘은 기획자의 눈으로 봅니다.",
+    statement: "직접 만들고, 한 장으로 설명합니다.",
     points: [
-      { term: "Design Perspective", desc: "CG 합성 2년. 한 프레임 안에서 빛, 색, 경계가 어긋난 곳을 찾아 맞췄습니다. Rookie Awards 2026 Visual Effects 부문 Rank A." },
-      { term: "How I Build", desc: "모델을 같은 시험지로 비교해 고르고, 실사용 테스트로 확인합니다. 화면과 발표 자료는 AI와 함께 만듭니다." },
-      { term: "Where I’m Headed", desc: "고객이 고르는 순간을 돕는 AI 경험을 설계하려 합니다." }
+      { term: "설명력 · AI PPT", desc: "한 장에 핵심 하나. POTENUP AI 4기 강사진·수강생 대상 PPT 제작 강의(2026.10, 1시간). 제작 기간 3~4일 → 2일." },
+      { term: "빠른 트렌드 접목", desc: "트렌드는 해외 인스타그램, AI 도구는 국내 스레드에서 모아 바로 시험합니다. MONO 자동 수집·ComfyUI 화보로 연결." },
+      { term: "디자인 감각", desc: "CG 합성 2년. 빛·색·경계를 맞추던 눈으로 화면을 다듬습니다. Rookie Awards 2026 VFX Rank A." }
     ]
   },
   career: [
@@ -97,6 +98,7 @@ window.PORTFOLIO = {
     { period: "2024 – 2026", title: "CG 합성", desc: "한 장면의 빛과 경계를 끝까지 맞추는 작업 2년." },
     { period: "2024", title: "패션 브랜드 인턴", desc: "브랜드 현장에서 고객을 직접 만났습니다." },
     { period: "2024", title: "광고 영업 · 마케팅 인턴", desc: "영업 · 마케팅 현장에서 고객을 만났습니다." },
+    { period: "2022 – 2024", title: "군 복무", desc: "" },
     { period: "2021 – 2022", title: "패션 브랜드 매장 관리", desc: "고객이 어디서 망설이는지 가장 가까이에서 봤습니다." }
   ],
   education: [
@@ -113,14 +115,14 @@ window.PORTFOLIO = {
   ],
   skills: [
     { group: "AI", items: ["Claude Code", "프롬프트 설계", "평가 기준 설계", "RAG"] },
-    { group: "개발", items: ["Python", "PyTorch", "FastAPI", "React"] },
+    { group: "개발 · 기획", items: ["Python", "PyTorch", "FastAPI", "React", "문제 정의", "사용자 의견 분석", "PoC 설계"] },
     { group: "디자인", items: ["Figma", "HTML/CSS", "발표 디자인", "CG 합성"] }
   ],
 
   /* 간단 소개 + 사진 */
   profile: {
     photo: "assets/badge-photo.jpg",   // 사원증 사진
-    line: "막히는 순간을 찾고, 모델을 비교해 고른 뒤, 서비스로 만들어 실사용으로 검증합니다.",
+    line: "막히는 순간을 찾고, 모델을 비교해 고르고, 서비스로 만들어 검증합니다.",
     paras: [
       "매장 · 광고 영업 · 브랜드 현장에서 고객을 직접 만났고, CG 합성 2년 동안 한 장면의 빛과 경계를 맞췄습니다.",
       "이미지 소스를 구하려 생성형 AI를 처음 써 보며 재미를 느꼈고, 파이썬 기반 모델은 설치조차 못 했던 경험 끝에 AI를 제대로 배우기로 했습니다."
@@ -128,7 +130,7 @@ window.PORTFOLIO = {
   },
 
   contact: {
-    message: "AI 모델을 서비스로 만들고, 실사용으로 검증하는 자리를 찾고 있습니다.",
+    message: "AI 네이티브 프로덕트 엔지니어 자리를 찾고 있습니다.",
     email: "chunkyung02@gmail.com",
     github: "https://github.com/chunkyung02-boop",
     finale: ["Designed with a trained eye.", "Built end to end with AI."]

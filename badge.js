@@ -54,7 +54,7 @@
     x.textAlign='left';x.textBaseline='alphabetic';
     x.fillStyle='#0F0F0F';x.font='600 108px '+DF;sp(x,'-4px');x.fillText(D.name,60,1222);sp(x,'0px');
     x.fillStyle='#4C4C54';x.font='500 46px '+KF;x.fillText(D.nameKo,64,1294);
-    x.textAlign='right';x.fillStyle=ACC;x.font='600 46px '+DF;x.fillText('AI Engineer',960,1294);
+    x.textAlign='right';x.fillStyle=ACC;x.font='600 46px '+DF;x.fillText('Product Engineer',960,1294);
     x.fillStyle='#E4E3E9';x.fillRect(64,1340,896,2);
     x.textAlign='left';x.fillStyle='#3A3A42';x.font='500 42px '+DF;x.fillText(D.contact.email,64,1406);x.fillText(gh,64,1466);
     x.fillStyle=ACC;x.fillRect(0,1516,tw,84);
@@ -100,7 +100,7 @@
   const bandT=(function(){const c=document.createElement('canvas');c.width=1024;c.height=64;const t=new THREE.CanvasTexture(c);
     const draw=()=>{const x=c.getContext('2d');x.fillStyle=ACC;x.fillRect(0,0,1024,64);
       x.fillStyle='rgba(255,255,255,.18)';x.fillRect(0,4,1024,2);x.fillRect(0,58,1024,2);
-      x.fillStyle='#FFFFFF';x.font='600 28px '+DF;x.textBaseline='middle';sp(x,'3px');x.fillText('KYUNGMIN JEON  ·  AI ENGINEER  ·  PORTFOLIO  ·',24,33);t.needsUpdate=true};
+      x.fillStyle='#FFFFFF';x.font='600 28px '+DF;x.textBaseline='middle';sp(x,'3px');x.fillText('KYUNGMIN JEON  ·  AI-NATIVE PRODUCT ENGINEER  ·',24,33);t.needsUpdate=true};
     draw();if(document.fonts)document.fonts.ready.then(draw);
     t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=R.capabilities.getMaxAnisotropy();return t})();
   const TILE=BW*16,SEG=72;
@@ -170,7 +170,7 @@
   cv.addEventListener('pointermove',e=>{if(drag){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;aim(e);return}
     cast(e);cv.style.cursor=ray.intersectObjects(hit,false)[0]?'grab':''});
   /* 끌지 않고 짧게 누르면 클릭으로 보고 이력서를 새 탭에 연다 */
-  const letGo=ev=>{if(!drag)return;const click=!drag.moved&&performance.now()-drag.at<400&&ev.type==='pointerup';drag=null;if(click)open(D.resumeUrl,'_blank','noopener');cv.style.cursor='grab'};
+  const letGo=ev=>{if(!drag)return;const click=!drag.moved&&performance.now()-drag.at<400&&ev.type==='pointerup';drag=null;if(click){const u=D.resumeUrl||'';if(u.startsWith('#')){const el=document.querySelector(u);el&&el.scrollIntoView({behavior:'smooth',block:'start'})}else open(u,'_blank','noopener')};cv.style.cursor='grab'};
   cv.addEventListener('pointerup',letGo);cv.addEventListener('pointercancel',letGo);
 
   /* 화면 맞춤 */
