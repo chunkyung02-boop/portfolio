@@ -679,6 +679,28 @@ html,body{background:#FFFFFF}
  .evbox li{grid-template-columns:110px minmax(0,1fr) 72px}
 }
 @media(max-width:520px){header .brand{white-space:nowrap;font-size:14px}header nav{gap:11px}header nav a{font-size:13px}}
+
+/* 여백 정리: 내용 폭만큼만 벌린다 */
+@media(min-width:861px){
+ .flow{grid-template-columns:repeat(3,minmax(0,250px));justify-content:start;column-gap:44px}
+ .plog dl{grid-template-columns:repeat(3,minmax(0,300px));justify-content:start;column-gap:32px}
+ .cases table{width:auto;min-width:min(100%,640px)}
+ .cases th,.cases td{padding-right:40px}
+ .apps{width:auto;min-width:min(100%,760px)}
+ .apps th,.apps td{padding-right:48px}
+}
+.aisec .ahead{justify-content:flex-start;gap:8px 20px}
+.cases{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(64px,7vw,96px)}
+.alog{margin-top:clamp(40px,4vw,56px)}
+/* 사진 크게 보기 */
+.case figure img,.cgrid img{cursor:zoom-in}
+#zoom{margin:auto;padding:0;border:0;background:transparent;max-width:94vw;max-height:94dvh;overflow:visible}
+#zoom::backdrop{background:rgba(14,12,20,.86)}
+#zoom img{display:block;margin:0 auto;width:auto;height:auto;max-width:94vw;max-height:80dvh;background:#fff;border-radius:6px}
+#zoom img.small{width:min(94vw,560px);max-height:80dvh;object-fit:contain}
+#zoom p{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:14px 0 0;color:#fff;font-size:14px}
+#zoom a{color:#fff;text-decoration:underline}
+#zoom button{min-width:64px;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:none;color:#fff;font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1126,6 +1148,42 @@ const finale = document.getElementById('finale');
 { const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
   (location.protocol === 'file:' ? load('assets/local-data.js').catch(() => {}) : Promise.resolve())
     .then(() => { load('scene.js?v=2').catch(() => document.documentElement.classList.add('nogl')); load("badge.js?v=2").catch(() => {}); }); }
+</script>
+<dialog id="zoom" aria-label="사진 크게 보기"><img alt=""><p><span></span><a target="_blank" rel="noopener" hidden>원본 ↗</a><button type="button">닫기</button></p></dialog>
+<script>
+(() => {
+  const box = document.getElementById('zoom');
+  const big = box.querySelector('img');
+  const label = box.querySelector('span');
+  const source = box.querySelector('a');
+  const targets = '.case figure img, .cgrid img';
+  const open = img => {
+    const link = img.closest('a');
+    const figure = img.closest('figure');
+    const caption = figure && (figure.querySelector('figcaption b') || figure.querySelector('figcaption'));
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    big.classList.toggle('small', img.naturalWidth < 560);
+    label.textContent = caption ? caption.textContent : img.alt;
+    source.hidden = !link || link.href === big.src;
+    if (link) source.href = link.href;
+    document.documentElement.style.overflow = 'hidden';
+    box.showModal();
+  };
+  document.addEventListener('click', e => {
+    const hit = e.target.closest(targets + ', .cgrid a');
+    if (!hit || e.ctrlKey || e.metaKey) return;
+    const img = hit.tagName === 'IMG' ? hit : hit.querySelector('img');
+    e.preventDefault();
+    open(img);
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.case figure img')) { e.preventDefault(); open(e.target); }
+  });
+  document.querySelectorAll('.case figure img').forEach(img => { img.tabIndex = 0; img.setAttribute('role', 'button'); });
+  box.addEventListener('click', e => { if (e.target === box || e.target === big || e.target.tagName === 'BUTTON') box.close(); });
+  box.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+})();
 </script>
 <!-- Inert until HTTP(S): never load analytics from local file previews. -->
 <template id="portfolio-tracker">
