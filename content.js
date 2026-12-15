@@ -45,7 +45,7 @@ window.PORTFOLIO = {
       detail: "사진 1장 → 68종 판별. 확신 부족 시 후보 3개. 2인 · 모델 학습·평가 주도",
       why: "잦은 이름 문의 · 닮은 캐릭터 다수",
       video: "assets/video/tiniping-v2.mp4", shift: 0.09, dark: [[11, 14]], image: "assets/video/tiniping-poster.jpg",
-      link: { label: "티니핑 체험하기", url: "https://huggingface.co/spaces/Kyungmin-Jeon/tiniping-classifier" } },
+      link: { label: "티니핑 체험하기", url: "https://chunkyung02-boop.github.io/tinyping-character-recognition/?utm_source=portfolio&utm_medium=referral&utm_campaign=tiniping_beta&utm_content=project_link" } },
     { id: "nolda", title: "NOLDA", color: "#14A06F",
       short: "취향을 읽어 마포구 여가 코스를 짜 주는 웹앱",
       detail: "사진·유튜브 취향 분석 → 시간 맞춤 마포구 코스. 3인 · 기획·UI/UX 담당",
