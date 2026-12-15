@@ -1,6 +1,6 @@
 {
  "context": {
-  "base_median": 55181,
+  "base_median": 55276,
   "fixed_pct": 33,
   "big_pct": 78,
   "sources": [
@@ -34,28 +34,28 @@
    ]
   ]
  },
- "updated_at": "2026-12-16T02:13:45+09:00",
+ "updated_at": "2026-12-16T08:13:29+09:00",
  "since": "2026-07-30",
- "last_active": "2026-12-16T02:04:04+09:00",
+ "last_active": "2026-12-16T08:00:47+09:00",
  "totals": {
-  "prompts": 6334,
-  "sessions": 822,
+  "prompts": 6335,
+  "sessions": 823,
   "active_days": 110,
-  "tool_calls": 53441,
-  "tokens": 11152670499,
-  "output_tokens": 42790022,
-  "cached_tokens": 10852811765,
-  "today": 1,
-  "last7": 496
+  "tool_calls": 53449,
+  "tokens": 11153072150,
+  "output_tokens": 42792082,
+  "cached_tokens": 10853141060,
+  "today": 2,
+  "last7": 497
  },
  "apps": [
   {
    "name": "Claude",
    "since": "2026-08-03",
-   "prompts": 5089,
-   "sessions": 746,
-   "tokens": 8942391594,
-   "output": 37103875
+   "prompts": 5090,
+   "sessions": 747,
+   "tokens": 8942793245,
+   "output": 37105935
   },
   {
    "name": "Codex",
@@ -243,9 +243,9 @@
   ],
   [
    "2026-12-16",
-   1,
-   25,
-   7045955
+   2,
+   33,
+   7447606
   ]
  ],
  "hours": [
@@ -257,7 +257,7 @@
   0,
   4,
   17,
-  40,
+  41,
   546,
   563,
   647,
@@ -277,7 +277,7 @@
  "tools": [
   [
    "명령 실행",
-   25622
+   25630
   ],
   [
    "파일 읽기·검색",
@@ -307,7 +307,7 @@
  "models": [
   [
    "Sonnet",
-   18856
+   18862
   ],
   [
    "Opus",
