@@ -1,6 +1,6 @@
 {
  "context": {
-  "base_median": 62438,
+  "base_median": 62446,
   "fixed_pct": 33,
   "big_pct": 77,
   "sources": [
@@ -34,36 +34,36 @@
    ]
   ]
  },
- "updated_at": "2026-12-21T00:17:20+09:00",
+ "updated_at": "2026-12-21T01:15:17+09:00",
  "since": "2026-07-30",
- "last_active": "2026-12-21T00:15:42+09:00",
+ "last_active": "2026-12-21T01:12:22+09:00",
  "totals": {
-  "prompts": 6538,
-  "sessions": 782,
+  "prompts": 6560,
+  "sessions": 788,
   "active_days": 115,
-  "tool_calls": 56754,
-  "tokens": 11636658313,
-  "output_tokens": 44597840,
-  "cached_tokens": 11316202603,
-  "today": 11,
-  "last7": 462
+  "tool_calls": 57030,
+  "tokens": 11664489853,
+  "output_tokens": 44744173,
+  "cached_tokens": 11342698532,
+  "today": 33,
+  "last7": 484
  },
  "apps": [
   {
    "name": "Claude",
    "since": "2026-08-03",
-   "prompts": 5094,
-   "sessions": 699,
-   "tokens": 9057149798,
-   "output": 38308130
+   "prompts": 5102,
+   "sessions": 705,
+   "tokens": 9065110090,
+   "output": 38400693
   },
   {
    "name": "Codex",
    "since": "2026-07-30",
-   "prompts": 1444,
+   "prompts": 1458,
    "sessions": 83,
-   "tokens": 2579508515,
-   "output": 6289710
+   "tokens": 2599379763,
+   "output": 6343480
   }
  ],
  "daily": [
@@ -243,14 +243,14 @@
   ],
   [
    "2026-12-21",
-   11,
-   66,
-   4701688
+   33,
+   342,
+   32533228
   ]
  ],
  "hours": [
-  57,
-  36,
+  72,
+  43,
   38,
   6,
   0,
@@ -277,15 +277,15 @@
  "tools": [
   [
    "명령 실행",
-   28067
+   28285
   ],
   [
    "파일 읽기·검색",
-   9575
+   9615
   ],
   [
    "기타",
-   6360
+   6376
   ],
   [
    "파일 수정",
@@ -301,7 +301,7 @@
   ],
   [
    "보조 에이전트",
-   330
+   332
   ]
  ],
  "models": [
@@ -311,15 +311,15 @@
   ],
   [
    "Opus",
-   14983
+   15040
   ],
   [
    "GPT",
-   14414
+   14583
   ],
   [
    "Haiku",
-   568
+   574
   ],
   [
    "Fable",
