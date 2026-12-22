@@ -713,7 +713,6 @@ html,body{background:#FFFFFF}
     <a data-analytics-click="nav:about" href="#about">About</a>
     <a data-analytics-click="nav:ai" href="#ai" class="keep">AI</a>
     <a data-analytics-click="nav:contact" href="#contact" class="keep">Contact</a>
-    <a data-analytics-click="nav:pdf" href="assets/portfolio.pdf" target="_blank" rel="noopener" class="keep">PDF</a>
   </nav>
 </header>
 
@@ -745,7 +744,7 @@ const hero = `
   <div class="pin">
     <h1 class="lines" aria-label="${esc(D.name)}">${D.heroLines.map((l, i) => `<span class="ln l${i + 1}" data-dir="${i % 2 ? 1 : -1}"><span style="--from:${i % 2 ? '18vw' : '-18vw'}">${esc(l)}</span></span>`).join('')}</h1>
     <div class="foot">
-      <div class="intro" id="heroIntro"><div class="role">${esc(D.nameKo)} · ${esc(D.role)}</div><p>${esc(D.intro)}</p><dl class="proof">${(D.proof || []).map(([n, l]) => `<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl><a data-analytics-click="hero:pdf" class="hero-cta" href="assets/portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF 바로 보기 ↗</a></div>
+      <div class="intro" id="heroIntro"><div class="role">${esc(D.nameKo)} · ${esc(D.role)}</div><p>${esc(D.intro)}</p><dl class="proof">${(D.proof || []).map(([n, l]) => `<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl></div>
       <div class="cta"><a class="hero-cta" href="#index">View Projects</a></div>
     </div>
   </div>
